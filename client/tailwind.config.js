@@ -9,36 +9,43 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          200: '#c7d2fe',
-          300: '#a5b4fc',
-          400: '#818cf8',
-          500: '#6366f1',
-          600: '#4f46e5',
-          700: '#4338ca',
-          800: '#3730a3',
-          900: '#312e81',
-          950: '#1e1b4b',
+          50: '#f0f6ff',
+          100: '#e0edfe',
+          500: '#2563eb', // Calm, focused cobalt blue
+          600: '#1d4ed8',
+          700: '#1e40af',
         },
-        darkbg: {
-          900: '#0f172a',
-          850: '#131d36',
-          800: '#1e293b',
-          750: '#25334a',
-          700: '#334155',
+        surface: {
+          light: '#ffffff',
+          'light-subtle': '#f8f9fa',
+          dark: '#14171d',
+          'dark-subtle': '#0c0e12',
+          'dark-elevated': '#1a1e26',
+          'dark-border': '#222630',
         }
       },
+      fontFamily: {
+        sans: [
+          'Plus Jakarta Sans',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'sans-serif'
+        ]
+      },
       animation: {
-        'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'bounce-subtle': 'bounce 2s infinite',
-        'shake': 'shake 0.4s ease-in-out',
+        'fade-in': 'fadeIn 0.25s ease-out',
+        'fade-slide': 'fadeSlide 0.25s ease-out',
       },
       keyframes: {
-        shake: {
-          '0%, 100%': { transform: 'translateX(0)' },
-          '20%, 60%': { transform: 'translateX(-6px)' },
-          '40%, 80%': { transform: 'translateX(6px)' },
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        fadeSlide: {
+          '0%': { opacity: '0', transform: 'translateY(4px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         }
       }
     },

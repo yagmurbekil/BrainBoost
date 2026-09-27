@@ -5,85 +5,59 @@ export const INITIAL_GAMES = [
     category: 'Mekansal Hafıza',
     categoryGroup: 'Hafıza',
     difficulty: 'Orta',
-    duration: '~2 dk',
-    shortDesc: 'Izgarada yanan desenleri ezberle ve tıkla.',
-    description: '4x4 ızgara üzerinde birkaç saniye boyunca aydınlatılan karelerin konumunu hatırla ve kaybolduktan sonra doğru kutuları işaretle. Hata yapmadan seviyeleri tırman.',
-    cognitiveBenefit: 'Çalışma belleği (working memory) ve görsel-mekansal algılama kapasitesini geliştirir.',
-    themeColor: 'indigo',
-    bgGradient: 'from-indigo-500/20 via-indigo-500/5 to-transparent',
-    borderHover: 'hover:border-indigo-500/50',
-    accentColor: 'bg-indigo-600 hover:bg-indigo-700 text-white',
-    tagColor: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300',
+    duration: '2 dk',
+    shortDesc: 'Yanan karelerin konumunu aklında tut ve tıkla.',
+    description: 'Kısa süreliğine yanan karelerin yerini ezberleyin ve kaybolduktan sonra doğru kutuları işaretleyin. Hata yapmadan seviyeleri tamamlayın.',
+    benefitSummary: 'Görsel hafıza ve mekansal dikkat',
     iconName: 'Grid',
     isPlayable: true,
   },
   {
     id: 'speed-match',
-    title: 'Hızlı Renk Eşleme (Stroop)',
-    category: 'Bilişsel Esneklik',
+    title: 'Hızlı Renk Eşleme',
+    category: 'Bilişsel Hız',
     categoryGroup: 'Dikkat & Hız',
     difficulty: 'Hızlı',
     duration: '30 sn',
-    shortDesc: 'Kelimenin rengi ile yazılı anlamı uyumlu mu?',
-    description: 'Bilişsel psikolojinin ünlü Stroop Testi! Ekranda görünen kelimenin anlamı (ör. "KIRMIZI") ile kelimenin yazıldığı renk eşleşiyor mu? 30 saniye içinde en hızlı refleksi ver.',
-    cognitiveBenefit: 'Tepki kontrolü, dürtüsel karar bastırma ve bölünmüş dikkat yeteneğini optimize eder.',
-    themeColor: 'emerald',
-    bgGradient: 'from-emerald-500/20 via-emerald-500/5 to-transparent',
-    borderHover: 'hover:border-emerald-500/50',
-    accentColor: 'bg-emerald-600 hover:bg-emerald-700 text-white',
-    tagColor: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
+    shortDesc: 'Yazının anlamı ile yazı rengi aynı mı?',
+    description: 'Ekranda beliren kelimenin anlamı ile rengi eşleşiyor mu? 30 saniye boyunca en yüksek refleksle doğru kararı verin.',
+    benefitSummary: 'Tepki süresi ve odaklanma kontrolü',
     iconName: 'Zap',
     isPlayable: true,
   },
   {
     id: 'math-blitz',
-    title: 'Aritmetik Seri (Math Blitz)',
+    title: 'Aritmetik Akış',
     category: 'Problem Çözme',
     categoryGroup: 'Problem Çözme',
     difficulty: 'Orta',
     duration: '60 sn',
-    shortDesc: 'Zamana karşı ardışık 4 işlem serisi.',
-    description: 'Ekrana gelen dinamik matematik eşitliklerini zihinden çözüp en doğru sonucu zaman bitmeden bul.',
-    cognitiveBenefit: 'Sayısal akıcılık, zihinsel işlem hızı ve mantıksal kavrayış derinliğini pekiştirir.',
-    themeColor: 'amber',
-    bgGradient: 'from-amber-500/20 via-amber-500/5 to-transparent',
-    borderHover: 'hover:border-amber-500/50',
-    accentColor: 'bg-amber-600 hover:bg-amber-700 text-white',
-    tagColor: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+    shortDesc: 'Temel zihinsel hesaplama ve aritmetik serisi.',
+    description: 'Ekrana gelen eşitlikleri zihinden hesaplayıp doğru sonucu zaman bitmeden seçin.',
+    benefitSummary: 'Zihinsel işlem hızı',
     iconName: 'Calculator',
     isPlayable: false,
-    comingSoonNote: 'Çok Yakında: Gelecek güncellemede eklenecektir'
   },
   {
     id: 'focus-tracker',
-    title: 'Dinamik Odak Takibi',
+    title: 'Odak Takibi',
     category: 'Görsel Dikkat',
     categoryGroup: 'Görsel Dikkat',
     difficulty: 'Zor',
     duration: '90 sn',
-    shortDesc: 'Hareket eden küreler arasından hedefi izle.',
-    description: 'Göz hizanızda serbestçe süzülen birden çok nesne arasından belirlenen hedefleri gözünü ayırmadan takip et.',
-    cognitiveBenefit: 'Dinamik görsel dikkat alanı ve çoklu nesne takibi (MOT) refleksini güçlendirir.',
-    themeColor: 'rose',
-    bgGradient: 'from-rose-500/20 via-rose-500/5 to-transparent',
-    borderHover: 'hover:border-rose-500/50',
-    accentColor: 'bg-rose-600 hover:bg-rose-700 text-white',
-    tagColor: 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300',
+    shortDesc: 'Rastgele hareket eden nesneler arasından hedefi izle.',
+    description: 'Ekranda serbestçe hareket eden nesneler arasından işaretlenen hedefleri gözünüzle takip edin.',
+    benefitSummary: 'Dinamik hedef takibi',
     iconName: 'Eye',
     isPlayable: false,
-    comingSoonNote: 'Çok Yakında: Gelecek güncellemede eklenecektir'
   }
 ];
 
-// Belirtilen ID'ye sahip oyunu bul
 export const getGameById = (id) => {
   return INITIAL_GAMES.find(g => g.id === id) || INITIAL_GAMES[0];
 };
 
-// Swap & Skip Mekanizması: Mevcut antrenmandaki oyunları hariç tutarak yeni bir alternatif seç
 export const getAlternativeGame = (currentWorkoutIds, currentGameId) => {
-  // İlk önce oynanabilir olanları önceliklendir (ör. diğer oynanabilir oyun varsa),
-  // yoksa havuzdaki tüm oyunlar arasından mevcut antrenmanda olmayanı seç
   const candidates = INITIAL_GAMES.filter(g => 
     g.id !== currentGameId && !currentWorkoutIds.includes(g.id)
   );
@@ -93,7 +67,6 @@ export const getAlternativeGame = (currentWorkoutIds, currentGameId) => {
     return candidates[randomIndex];
   }
 
-  // Havuz kısıtlıysa sadece mevcut oyun dışındakilerden seç
   const fallback = INITIAL_GAMES.filter(g => g.id !== currentGameId);
   return fallback[Math.floor(Math.random() * fallback.length)] || INITIAL_GAMES[0];
 };

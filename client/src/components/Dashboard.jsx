@@ -1,26 +1,24 @@
 import React, { useState } from 'react';
 import { 
   Play, 
-  RefreshCw, 
-  Award, 
-  Brain, 
-  CheckCircle2, 
+  RotateCw, 
+  Check, 
   Clock, 
-  TrendingUp, 
-  Sparkles, 
-  ShieldCheck, 
-  Zap, 
   ArrowRight,
   Flame,
   Grid,
+  Zap,
   Calculator,
   Eye,
-  Info
+  Brain,
+  Snowflake,
+  TrendingUp,
+  Target
 } from 'lucide-react';
 import { INITIAL_GAMES, getGameById } from '../data/initialGames';
 
-// İkon Eşleyici
-const GameIcon = ({ name, className }) => {
+// Temiz ve işlevsel ikon seçici
+const GameIcon = ({ name, className = 'w-5 h-5' }) => {
   switch (name) {
     case 'Grid': return <Grid className={className} />;
     case 'Zap': return <Zap className={className} />;
@@ -39,8 +37,13 @@ export default function Dashboard({
 }) {
   const [swappingSlot, setSwappingSlot] = useState(null);
 
-  // Günlük tamamlanma durumu
-  const todayWorkoutGames = (user.todayWorkout || ['memory-matrix', 'speed-match']).map(id => getGameById(id));
+  // Günlük 2 egzersiz
+  const workoutGames = (user.todayWorkout || ['memory-matrix', 'speed-match']).map(id => getGameById(id));
+  const primaryGame = workoutGames[0] || INITIAL_GAMES[0];
+  const secondaryGame = workoutGames[1] || INITIAL_GAMES[1];
+
+  const primaryCompleted = (user.completedToday || []).includes(primaryGame.id);
+  const secondaryCompleted = (user.completedToday || []).includes(secondaryGame.id);
   const completedCount = (user.completedToday || []).filter(id => 
     (user.todayWorkout || []).includes(id)
   ).length;
@@ -50,290 +53,335 @@ export default function Dashboard({
     setTimeout(() => {
       onSwapWorkout(slotIndex);
       setSwappingSlot(null);
-    }, 250);
+    }, 200);
   };
 
+  // Haftanın günleri için sade takvim göstergesi
+  const dayNames = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+  // Bugün haftanın kaçıncı günü (0: Pazartesi kabul edelim)
+  const currentDayIndex = (new Date().getDay() + 6) % 7;
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8 animate-fade-in">
       
-      {/* 4 KRONİK PROBLEM ÇÖZÜMÜ BİLGİLENDİRME BANTI */}
-      <div className="rounded-2xl p-4 bg-gradient-to-r from-brand-500/10 via-purple-500/10 to-sky-500/10 border border-brand-500/20 backdrop-blur-md">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-brand-500 text-white shadow-md shadow-brand-500/30">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-800 dark:text-slate-100">
-                Lumosity Şikayetlerine Son Veren 4 Çözüm
-              </h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Kayıtsız Misafir Modu • Swap & Skip • Haftalık Streak Freeze • Gece Modu
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
-              ✓ 1. Misafir Modu (Kayıtsız)
-            </span>
-            <span className="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold border border-indigo-500/20">
-              ✓ 2. Swap (Oyun Değiştirme)
-            </span>
-            <span className="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 font-semibold border border-sky-500/20">
-              ✓ 3. Streak Freeze Kalkanı
-            </span>
-            <span className="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/20">
-              ✓ 4. Göz Yormayan Tema
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* TOAST MESAJI (Swap veya Kalkan aktivasyonu bildirimi) */}
+      {/* Toast Bildirimi */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-2xl text-sm font-medium flex items-center gap-2 animate-bounce-subtle">
-          <Sparkles className="w-4 h-4 text-amber-400" />
+        <div className="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-lg text-sm font-medium flex items-center gap-2 border border-slate-700/40 animate-fade-slide">
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* HERO & KARŞILAMA ALANI */}
-      <div className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-900 text-white shadow-2xl border border-indigo-800/40">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-semibold backdrop-blur-sm">
-              <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-              <span>{user.streak} Günlük Aktif Seri</span>
-              {user.freezeActive && (
-                <span className="ml-1 px-2 py-0.5 rounded-full bg-cyan-500/30 text-cyan-200 text-[10px]">
-                  Kalkan Korumasında
-                </span>
-              )}
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-              Günün Beyin Antrenmanı
-            </h1>
-            <p className="text-indigo-200 text-sm max-w-xl">
-              Nöroplastisiteyi desteklemek için hazırlanmış günlük 2 egzersiz. İstemediğiniz oyunları tek tıkla değiştirebilirsiniz.
-            </p>
-          </div>
-
-          {/* Günlük Hedef Tamamlanma Rozeti */}
-          <div className="flex items-center gap-4 bg-white/5 backdrop-blur-md p-4 rounded-2xl border border-white/10">
-            <div className="text-right">
-              <span className="text-xs text-indigo-300 block font-medium">Günlük Tamamlanma</span>
-              <span className="text-2xl font-black">{completedCount} / 2 Tamamlandı</span>
-            </div>
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/30">
-              <CheckCircle2 className={`w-7 h-7 text-white ${completedCount >= 2 ? 'animate-bounce-subtle' : 'opacity-80'}`} />
-            </div>
-          </div>
+      {/* ÜST BİLGİ & KARŞILAMA */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 border-b border-slate-200/70 dark:border-[#222630]">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Günün Egzersizleri
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Zihinsel hız ve odaklanma için seçilmiş 2 kısa pratik.
+          </p>
         </div>
 
-        {/* Arka Plan Dekorasyonu */}
-        <div className="absolute -right-12 -bottom-12 w-64 h-64 bg-brand-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="flex items-center gap-3">
+          <div className="text-right">
+            <span className="text-xs text-slate-400 block font-medium">Günlük Hedef</span>
+            <span className="text-sm font-semibold text-slate-900 dark:text-slate-200">
+              {completedCount} / 2 Tamamlandı
+            </span>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#181c24] border border-slate-200 dark:border-[#262b36] flex items-center justify-center text-slate-700 dark:text-slate-300">
+            {completedCount >= 2 ? (
+              <Check className="w-5 h-5 text-emerald-500" />
+            ) : (
+              <Target className="w-5 h-5 text-slate-400" />
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* GÜNÜN ANTRENMAN OYUNLARI KARTLARI (SWAP DESTEKLİ) */}
-      <section>
-        <div className="flex items-center justify-between mb-4">
+      {/* ASİMETRİK GÜNLÜK ANTRENMAN ALANI */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        {/* SOL: O GÜNÜN ANA EGZERSİZİ (Büyük Odak Kartı) */}
+        <div className={`lg:col-span-7 card-surface p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden transition-all duration-200 ${
+          swappingSlot === 0 ? 'opacity-40 scale-[0.99]' : 'opacity-100'
+        }`}>
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-2">
-              <span>Seçili Günlük Egzersizler</span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 font-semibold">
-                Özelleştirilebilir
+            {/* Kart Üst Etiketler ve Swap Butonu */}
+            <div className="flex items-start justify-between gap-4 mb-5">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/50 dark:border-blue-900/50">
+                  Ana Egzersiz
+                </span>
+                <span className="text-xs text-slate-400 flex items-center gap-1 font-medium">
+                  <Clock className="w-3.5 h-3.5" />
+                  {primaryGame.duration}
+                </span>
+              </div>
+
+              {/* Sade Swap (Değiştir) Butonu */}
+              <button
+                onClick={() => handleSwapClick(0)}
+                title="Bu oyunu havuzdaki farklı bir egzersizle değiştir"
+                className="interactive-button flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 bg-slate-50 hover:bg-slate-100 dark:bg-[#1c202a] dark:hover:bg-[#252b38] border border-slate-200/70 dark:border-[#292f3d]"
+              >
+                <RotateCw className={`w-3 h-3 ${swappingSlot === 0 ? 'animate-spin' : ''}`} />
+                <span>Değiştir</span>
+              </button>
+            </div>
+
+            {/* Oyun Başlık & Açıklama */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#1a1e26] border border-slate-200/80 dark:border-[#272c38] flex items-center justify-center text-slate-800 dark:text-slate-100">
+                  <GameIcon name={primaryGame.iconName} className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                </div>
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    {primaryGame.title}
+                  </h3>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    {primaryGame.category} • Zorluk: {primaryGame.difficulty}
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-2">
+                {primaryGame.description}
+              </p>
+            </div>
+          </div>
+
+          {/* Alt Kısım: Odak Notu & Oyna Butonu */}
+          <div className="mt-8 pt-5 border-t border-slate-100 dark:border-[#1d212b] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              Odak: <strong className="font-medium text-slate-700 dark:text-slate-300">{primaryGame.benefitSummary}</strong>
+            </span>
+
+            {primaryGame.isPlayable ? (
+              <button
+                onClick={() => onStartGame(primaryGame.id)}
+                className={`interactive-button px-6 py-2.5 text-sm font-semibold flex items-center justify-center gap-2 ${
+                  primaryCompleted
+                    ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2029] dark:hover:bg-[#252b36] dark:text-slate-200 border border-slate-200 dark:border-[#292f3d]'
+                    : 'bg-blue-600 hover:bg-blue-500 text-white shadow-sm'
+                }`}
+              >
+                {primaryCompleted ? (
+                  <>
+                    <Check className="w-4 h-4 text-emerald-500" />
+                    <span>Tekrar Oyna</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-4 h-4 fill-current" />
+                    <span>Başla</span>
+                  </>
+                )}
+              </button>
+            ) : (
+              <span className="text-xs text-slate-400 font-medium">
+                Değiştir ile alternatif seçin
               </span>
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Sevmediğiniz veya o an odaklanmak istemediğiniz oyunu "Değiştir (Swap)" ile anında yenileyin.
-            </p>
+            )}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {todayWorkoutGames.map((game, slotIndex) => {
-            const isCompleted = (user.completedToday || []).includes(game.id);
+        {/* SAĞ SÜTUN: 2. KOMPAKT OYUN & HAFTALIK SERİ / AKTİVİTE */}
+        <div className="lg:col-span-5 flex flex-col gap-6">
+          
+          {/* 1. ÜST KART: 2. Alternatif Egzersiz (Kompakt) */}
+          <div className={`card-surface p-5 flex flex-col justify-between transition-all duration-200 ${
+            swappingSlot === 1 ? 'opacity-40 scale-[0.99]' : 'opacity-100'
+          }`}>
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 dark:bg-[#1c202a] dark:text-slate-300">
+                  2. Egzersiz
+                </span>
 
-            return (
-              <div 
-                key={`${game.id}-${slotIndex}`}
-                className={`relative rounded-3xl p-6 glass-card border border-slate-200 dark:border-slate-800 shadow-xl transition-all duration-300 flex flex-col justify-between ${
-                  game.borderHover
-                } ${isCompleted ? 'ring-2 ring-emerald-500/40' : ''}`}
-              >
-                {/* Kart Üst Başlık & Swap Butonu */}
-                <div>
-                  <div className="flex items-start justify-between gap-4 mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-md ${
-                        game.themeColor === 'indigo' ? 'bg-indigo-600 shadow-indigo-600/30' :
-                        game.themeColor === 'emerald' ? 'bg-emerald-600 shadow-emerald-600/30' :
-                        game.themeColor === 'amber' ? 'bg-amber-600 shadow-amber-600/30' :
-                        'bg-rose-600 shadow-rose-600/30'
-                      }`}>
-                        <GameIcon name={game.iconName} className="w-6 h-6" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${game.tagColor}`}>
-                            {game.category}
-                          </span>
-                          <span className="text-xs text-slate-400 flex items-center gap-1 font-medium">
-                            <Clock className="w-3.5 h-3.5" />
-                            {game.duration}
-                          </span>
-                        </div>
-                        <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100 mt-1">
-                          {game.title}
-                        </h3>
-                      </div>
-                    </div>
+                <button
+                  onClick={() => handleSwapClick(1)}
+                  title="Bu oyunu havuzdaki farklı bir egzersizle değiştir"
+                  className="interactive-button flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1f232c]"
+                >
+                  <RotateCw className={`w-3 h-3 ${swappingSlot === 1 ? 'animate-spin' : ''}`} />
+                  <span>Değiştir</span>
+                </button>
+              </div>
 
-                    {/* Problem 2 Çözümü: Swap Butonu */}
-                    <button
-                      onClick={() => handleSwapClick(slotIndex)}
-                      title="Bu oyunu havuzdaki farklı bir egzersizle değiştir"
-                      className="group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 hover:bg-brand-50 hover:text-brand-600 dark:bg-slate-800 dark:hover:bg-brand-950/60 dark:hover:text-brand-300 border border-slate-200 dark:border-slate-700 transition-all active:scale-95"
-                    >
-                      <RefreshCw className={`w-3.5 h-3.5 transition-transform duration-500 group-hover:rotate-180 ${
-                        swappingSlot === slotIndex ? 'animate-spin' : ''
-                      }`} />
-                      <span>Değiştir (Swap)</span>
-                    </button>
-                  </div>
-
-                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                    {game.description}
-                  </p>
-
-                  <div className="p-3 rounded-2xl bg-slate-50 dark:bg-darkbg-850 border border-slate-100 dark:border-slate-800/80 mb-6 text-xs text-slate-500 dark:text-slate-400 flex items-start gap-2">
-                    <Info className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
-                    <span><strong>Bilişsel Fayda:</strong> {game.cognitiveBenefit}</span>
-                  </div>
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-[#1a1e26] border border-slate-200/80 dark:border-[#272c38] flex items-center justify-center text-slate-700 dark:text-slate-300 shrink-0">
+                  <GameIcon name={secondaryGame.iconName} className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 </div>
+                <div>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                    {secondaryGame.title}
+                  </h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                    {secondaryGame.shortDesc}
+                  </p>
+                </div>
+              </div>
+            </div>
 
-                {/* Kart Alt Aksiyonları */}
-                <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
-                  <div className="flex items-center gap-2">
-                    {isCompleted ? (
-                      <span className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                        <CheckCircle2 className="w-4 h-4" />
-                        Bugün Tamamlandı
-                      </span>
-                    ) : (
-                      <span className="text-xs font-medium text-slate-400">
-                        Zorluk: <strong className="text-slate-600 dark:text-slate-200">{game.difficulty}</strong>
-                      </span>
-                    )}
-                  </div>
+            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1d212b] flex items-center justify-between">
+              <span className="text-xs text-slate-400 font-medium">Süre: {secondaryGame.duration}</span>
 
-                  {game.isPlayable ? (
-                    <button
-                      onClick={() => onStartGame(game.id)}
-                      className={`px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow-lg transition-all active:scale-95 ${
-                        isCompleted
-                          ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
-                          : `${game.accentColor} shadow-brand-500/20`
+              {secondaryGame.isPlayable ? (
+                <button
+                  onClick={() => onStartGame(secondaryGame.id)}
+                  className={`interactive-button px-4 py-1.5 text-xs font-semibold flex items-center gap-1.5 ${
+                    secondaryCompleted
+                      ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2029] dark:hover:bg-[#252b36] dark:text-slate-200'
+                      : 'bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100'
+                  }`}
+                >
+                  {secondaryCompleted ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      <span>Tamamlandı</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>Başla</span>
+                    </>
+                  )}
+                </button>
+              ) : (
+                <span className="text-xs text-slate-400 font-medium">Değiştirin</span>
+              )}
+            </div>
+          </div>
+
+          {/* 2. ALT KART: HAFTALIK SERİ TAKVİMİ & FREEZE KALKANI */}
+          <div className="card-surface p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Flame className="w-4 h-4 fill-amber-500 text-amber-500" />
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  {user.streak} Günlük Seri
+                </h4>
+              </div>
+
+              <button
+                onClick={onOpenStreakModal}
+                className="text-xs text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors"
+              >
+                Kalkanı Yönet
+              </button>
+            </div>
+
+            {/* 7 Günlük Sade Takvim Çizelgesi */}
+            <div className="grid grid-cols-7 gap-1.5 text-center">
+              {dayNames.map((day, idx) => {
+                const isToday = idx === currentDayIndex;
+                const isPast = idx < currentDayIndex;
+                const isDone = isPast || (isToday && completedCount >= 1);
+
+                return (
+                  <div key={day} className="flex flex-col items-center gap-1">
+                    <span className="text-[10px] font-medium text-slate-400">{day}</span>
+                    <div 
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-semibold transition-all ${
+                        isDone
+                          ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30'
+                          : isToday
+                          ? 'border border-blue-500 text-blue-600 dark:text-blue-400 font-bold'
+                          : 'bg-slate-100 dark:bg-[#1a1e26] text-slate-400 border border-slate-200/60 dark:border-[#242934]'
                       }`}
                     >
-                      <Play className="w-4 h-4 fill-current" />
-                      <span>{isCompleted ? 'Tekrar Oyna' : 'Başla'}</span>
-                    </button>
-                  ) : (
-                    <span className="text-xs px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/20">
-                      Swap ile Diğer Oyunu Seç
-                    </span>
-                  )}
-                </div>
-
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* LPI / BPI (BEYİN PERFORMANS İNDEKSİ) & İSTATİSTİKLER */}
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        {/* Sol 1/3: Genel BPI Skoru */}
-        <div className="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-                Lumosity LPI Dengi
-              </span>
-              <div className="p-2 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
-                <Brain className="w-5 h-5" />
-              </div>
+                      {isDone ? '✓' : idx + 1}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
-            <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">
-              Beyin Skoru (BPI)
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Doğruluk, refleks hızı ve mekansal hafıza algoritmalarıyla hesaplanan genel bilişsel endeks.
-            </p>
-
-            <div className="mt-6 flex items-baseline gap-3">
-              <span className="text-5xl font-black tracking-tight text-slate-800 dark:text-white">
-                {user.bpiScore}
+            {/* Kalkan Durumu Notu */}
+            <div className="pt-2 border-t border-slate-100 dark:border-[#1d212b] flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span className="flex items-center gap-1.5">
+                <Snowflake className="w-3.5 h-3.5 text-sky-500" />
+                {user.freezeActive 
+                  ? 'Kalkan bugün devrede (seri güvende)' 
+                  : user.streakFreezes > 0 
+                  ? `${user.streakFreezes} adet koruma kalkanı hazır`
+                  : 'Haftalık kalkan tükendi'}
               </span>
-              <span className="text-xs font-bold px-2 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                Üst %12 Dilim
-              </span>
+              {!user.freezeActive && user.streakFreezes > 0 && (
+                <button
+                  onClick={onOpenStreakModal}
+                  className="font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+                >
+                  Aktifleştir
+                </button>
+              )}
             </div>
           </div>
 
-          <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 space-y-2">
-            <div className="flex justify-between text-xs text-slate-500">
-              <span>Hedef Seviye</span>
-              <span className="font-bold text-slate-700 dark:text-slate-300">1000 BPI</span>
+        </div>
+
+      </section>
+
+      {/* BEYİN SKORU (BPI) & PERFORMANS KARNESİ */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        {/* Sol Kart: Genel Skor */}
+        <div className="card-surface p-6 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Beyin Skoru (BPI)
+              </span>
+              <Brain className="w-4 h-4 text-slate-400" />
             </div>
-            <div className="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+
+            <div className="flex items-baseline gap-2">
+              <span className="text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                {user.bpiScore}
+              </span>
+              <span className="text-xs text-slate-500 font-medium">/ 1500</span>
+            </div>
+
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
+              Tamamlanan egzersizlerdeki hız ve doğruluk oranınıza göre güncellenir.
+            </p>
+          </div>
+
+          <div className="mt-5 pt-4 border-t border-slate-100 dark:border-[#1d212b]">
+            <div className="w-full bg-slate-100 dark:bg-[#1a1e26] h-1.5 rounded-full overflow-hidden">
               <div 
-                className="h-full bg-gradient-to-r from-brand-500 to-indigo-500 rounded-full"
+                className="h-full bg-blue-600 dark:bg-blue-500 rounded-full transition-all duration-300"
                 style={{ width: `${Math.min(100, (user.bpiScore / 1200) * 100)}%` }}
               />
             </div>
           </div>
         </div>
 
-        {/* Orta 2/3: 4 Bilişsel Kategori Dağılımı */}
-        <div className="lg:col-span-2 glass-card rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">
-                Bilişsel Yetenek Dağılımı
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Farklı zihinsel kas gruplarınızın gelişim grafiği.
-              </p>
-            </div>
-            <span className="text-xs font-semibold text-slate-400">
-              Normal Aralık: 300 - 1500
-            </span>
+        {/* Sağ 2 Kart Genişliği: 4 Bilişsel Kategori */}
+        <div className="md:col-span-2 card-surface p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+              Yetenek Alanları
+            </h3>
+            <span className="text-xs text-slate-400 font-medium">Kategori Puanları</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {Object.entries(user.categoryScores || {}).map(([catName, scoreValue]) => {
-              const percentage = Math.min(100, Math.max(10, Math.round((scoreValue / 1200) * 100)));
-              
-              let barColor = 'from-indigo-500 to-brand-500';
-              if (catName === 'Dikkat & Hız') barColor = 'from-emerald-500 to-teal-500';
-              if (catName === 'Problem Çözme') barColor = 'from-amber-500 to-yellow-500';
-              if (catName === 'Görsel Dikkat') barColor = 'from-rose-500 to-pink-500';
+            {Object.entries(user.categoryScores || {}).map(([catName, scoreVal]) => {
+              const pct = Math.min(100, Math.max(15, Math.round((scoreVal / 1200) * 100)));
 
               return (
-                <div key={catName} className="p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-850 border border-slate-100 dark:border-slate-800/80">
-                  <div className="flex items-center justify-between text-xs font-bold mb-2">
-                    <span className="text-slate-700 dark:text-slate-300">{catName}</span>
-                    <span className="text-slate-900 dark:text-white font-extrabold">{scoreValue}</span>
+                <div key={catName} className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#171b22] border border-slate-100 dark:border-[#222733]">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200 mb-2">
+                    <span>{catName}</span>
+                    <span className="font-bold text-slate-900 dark:text-white">{scoreVal}</span>
                   </div>
-                  <div className="w-full bg-slate-200 dark:bg-slate-700/60 h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-slate-200/80 dark:bg-[#232833] h-1.5 rounded-full overflow-hidden">
                     <div 
-                      className={`h-full rounded-full bg-gradient-to-r ${barColor} transition-all duration-500`}
-                      style={{ width: `${percentage}%` }}
+                      className="h-full bg-slate-800 dark:bg-slate-300 rounded-full transition-all duration-300"
+                      style={{ width: `${pct}%` }}
                     />
                   </div>
                 </div>
@@ -344,46 +392,43 @@ export default function Dashboard({
 
       </section>
 
-      {/* SON SKORLAR VE AKTİVİTE GEÇMİŞİ */}
-      <section className="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-brand-600 dark:text-brand-400" />
-            <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">
+      {/* SON AKTİVİTELER */}
+      {user.history && user.history.length > 0 && (
+        <section className="card-surface p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
               Son Egzersiz Geçmişi
             </h3>
+            <span className="text-xs text-slate-400">
+              {user.history.length} kayıt
+            </span>
           </div>
-          <span className="text-xs text-slate-500">
-            {user.history?.length || 0} Egzersiz Kayıtlı
-          </span>
-        </div>
 
-        {user.history && user.history.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                  <th className="pb-3">Oyun Adı</th>
-                  <th className="pb-3">Tarih</th>
-                  <th className="pb-3 text-center">Doğruluk</th>
-                  <th className="pb-3 text-right">Kazanılan Puan</th>
+                <tr className="border-b border-slate-100 dark:border-[#1d212b] text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                  <th className="pb-2.5 font-medium">Oyun</th>
+                  <th className="pb-2.5 font-medium">Tarih</th>
+                  <th className="pb-2.5 font-medium text-center">Doğruluk</th>
+                  <th className="pb-2.5 font-medium text-right">Puan</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
-                {user.history.slice(0, 5).map((entry) => (
-                  <tr key={entry.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                    <td className="py-3 font-semibold text-slate-800 dark:text-slate-200">
+              <tbody className="divide-y divide-slate-100 dark:divide-[#1a1e27]">
+                {user.history.slice(0, 4).map((entry) => (
+                  <tr key={entry.id} className="text-xs">
+                    <td className="py-2.5 font-medium text-slate-800 dark:text-slate-200">
                       {entry.gameTitle}
                     </td>
-                    <td className="py-3 text-xs text-slate-500 dark:text-slate-400">
+                    <td className="py-2.5 text-slate-400">
                       {entry.date}
                     </td>
-                    <td className="py-3 text-center">
-                      <span className="inline-block px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <td className="py-2.5 text-center">
+                      <span className="font-medium text-slate-700 dark:text-slate-300">
                         %{entry.accuracy}
                       </span>
                     </td>
-                    <td className="py-3 text-right font-extrabold text-brand-600 dark:text-brand-400">
+                    <td className="py-2.5 text-right font-semibold text-slate-900 dark:text-white">
                       +{entry.score}
                     </td>
                   </tr>
@@ -391,12 +436,8 @@ export default function Dashboard({
               </tbody>
             </table>
           </div>
-        ) : (
-          <p className="text-sm text-slate-400 text-center py-6">
-            Henüz tamamlanmış egzersiz kaydınız bulunmuyor. Yukarıdan ilk oyununuza başlayın!
-          </p>
-        )}
-      </section>
+        </section>
+      )}
 
     </div>
   );
