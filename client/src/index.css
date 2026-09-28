@@ -11,6 +11,213 @@
 
 /* Mind Mosaic Casual Puzzle - Juicy & 3D Oyun Stilleri (Açık & Büyülü Gece Modu) */
 @layer components {
+  /* -------------------------------------------------------------
+     3D BLOCK PUZZLE (BLOCK BLAST / PRİZMATİK EĞİMLİ KÜP) STİLLERİ
+     ------------------------------------------------------------- */
+
+  /* Kart Zeminleri: Açık modda ferah ve parlak pofuduk beyaz, Koyu modda koyu puzzle yuvası */
+  .puzzle-slot {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #ffffff;
+    box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.12), 0 4px 10px rgba(0, 0, 0, 0.04);
+    border-radius: 1.5rem;
+    color: #0f172a;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  }
+
+  .dark .puzzle-slot {
+    background: #12142B;
+    border: 2px solid #1F2347;
+    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.7), 0 8px 24px rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+  }
+
+  /* Yuva içi gömülü küçük hücre / sayaç alanı */
+  .puzzle-cube-slot {
+    background: #F1F5F9;
+    border: 1.5px solid #E2E8F0;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+    border-radius: 0.75rem;
+    color: #334155;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .dark .puzzle-cube-slot {
+    background: #0B0D1D;
+    border: 1.5px solid #1C203E;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+    color: #e2e8f0;
+  }
+
+  /* 3D Eğimli (Bevel) Kristal/Plastik Blok Tabanı */
+  .puzzle-block {
+    border-width: 4px;
+    border-style: solid;
+    border-top-color: rgba(255, 255, 255, 0.55);
+    border-left-color: rgba(255, 255, 255, 0.35);
+    border-right-color: rgba(0, 0, 0, 0.25);
+    border-bottom-color: rgba(0, 0, 0, 0.45);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    border-radius: 0.875rem;
+    transition: all 0.1s ease;
+  }
+
+  /* Mavi Blok (linear-gradient(145deg, #38bdf8, #0284c7)) */
+  .puzzle-block-blue {
+    background: linear-gradient(145deg, #38bdf8, #0284c7);
+    border-top-color: #bae6fd;
+    border-left-color: #7dd3fc;
+    border-right-color: #0369a1;
+    border-bottom-color: #075985;
+    box-shadow: 0 6px 0 #024d77, inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  }
+
+  /* Yeşil Blok (linear-gradient(145deg, #4ade80, #16a34a)) */
+  .puzzle-block-green {
+    background: linear-gradient(145deg, #4ade80, #16a34a);
+    border-top-color: #bbf7d0;
+    border-left-color: #86efac;
+    border-right-color: #15803d;
+    border-bottom-color: #166534;
+    box-shadow: 0 6px 0 #0f4924, inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  }
+
+  /* Sarı/Altın Blok (linear-gradient(145deg, #fde047, #eab308)) */
+  .puzzle-block-yellow {
+    background: linear-gradient(145deg, #fde047, #eab308);
+    border-top-color: #fef08a;
+    border-left-color: #fde047;
+    border-right-color: #ca8a04;
+    border-bottom-color: #a16207;
+    box-shadow: 0 6px 0 #713f12, inset 0 2px 4px rgba(255, 255, 255, 0.6);
+  }
+
+  /* Kırmızı/Mercan Blok (linear-gradient(145deg, #f87171, #dc2626)) */
+  .puzzle-block-red {
+    background: linear-gradient(145deg, #f87171, #dc2626);
+    border-top-color: #fecaca;
+    border-left-color: #fca5a5;
+    border-right-color: #b91c1c;
+    border-bottom-color: #991b1b;
+    box-shadow: 0 6px 0 #6e1010, inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  }
+
+  /* Mor/Lila Blok */
+  .puzzle-block-purple {
+    background: linear-gradient(145deg, #c084fc, #9333ea);
+    border-top-color: #f3e8ff;
+    border-left-color: #d8b4fe;
+    border-right-color: #7e22ce;
+    border-bottom-color: #581c87;
+    box-shadow: 0 6px 0 #3b0764, inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  }
+
+  /* Küçük 3D Gösterge Küpleri */
+  .puzzle-cube-sm {
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 0.5rem;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+  }
+
+  /* -------------------------------------------------------------
+     3D PRİZMATİK BASILABİLEN BLOK BUTONLARI
+     ------------------------------------------------------------- */
+  .puzzle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-width: 4px;
+    border-style: solid;
+    border-radius: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    user-select: none;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+  }
+  .puzzle-btn:hover {
+    filter: brightness(1.08);
+  }
+  .puzzle-btn:active {
+    transform: translateY(4px);
+    box-shadow: none !important;
+  }
+
+  /* Sarı Prizmatik "Şimdi Oyna" Butonu */
+  .puzzle-btn-yellow {
+    background: linear-gradient(145deg, #fde047, #eab308);
+    color: #422006;
+    border-top-color: #fef08a;
+    border-left-color: #fde047;
+    border-right-color: #ca8a04;
+    border-bottom-color: #a16207;
+    box-shadow: 0 6px 0 #713f12, inset 0 2px 4px rgba(255, 255, 255, 0.6);
+  }
+
+  /* Yeşil Prizmatik "Başla / Oyna" Butonu */
+  .puzzle-btn-green {
+    background: linear-gradient(145deg, #4ade80, #16a34a);
+    color: #ffffff;
+    border-top-color: #bbf7d0;
+    border-left-color: #86efac;
+    border-right-color: #15803d;
+    border-bottom-color: #166534;
+    box-shadow: 0 6px 0 #0f4924, inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  }
+
+  /* Mavi Prizmatik Buton */
+  .puzzle-btn-blue {
+    background: linear-gradient(145deg, #38bdf8, #0284c7);
+    color: #ffffff;
+    border-top-color: #bae6fd;
+    border-left-color: #7dd3fc;
+    border-right-color: #0369a1;
+    border-bottom-color: #075985;
+    box-shadow: 0 6px 0 #024d77, inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  }
+
+  /* Prizmatik "Oyunu Değiştir (Swap)" Butonu (Açık & Koyu Uyumlu) */
+  .puzzle-btn-swap {
+    background: linear-gradient(145deg, #ffffff, #f1f5f9);
+    color: #6d28d9;
+    border-top-color: #ffffff;
+    border-left-color: #f8fafc;
+    border-right-color: #cbd5e1;
+    border-bottom-color: #94a3b8;
+    box-shadow: 0 4px 0 #94a3b8, inset 0 2px 3px rgba(255, 255, 255, 0.9);
+  }
+  .puzzle-btn-swap:hover {
+    color: #5b21b6;
+    background: linear-gradient(145deg, #ffffff, #e2e8f0);
+  }
+  .puzzle-btn-swap:active {
+    transform: translateY(3px);
+    box-shadow: none !important;
+  }
+
+  .dark .puzzle-btn-swap {
+    background: linear-gradient(145deg, #1e244d, #141838);
+    color: #c7d2fe;
+    border-top-color: #3f4a8a;
+    border-left-color: #2b336a;
+    border-right-color: #0b0e22;
+    border-bottom-color: #060814;
+    box-shadow: 0 5px 0 #060814, inset 0 2px 3px rgba(255, 255, 255, 0.2);
+  }
+  .dark .puzzle-btn-swap:hover {
+    color: #ffffff;
+    background: linear-gradient(145deg, #252d61, #181d44);
+  }
+  .dark .puzzle-btn-swap:active {
+    transform: translateY(3px);
+    box-shadow: none !important;
+  }
+
   /* Pofuduk Kartlar (Açık Krem & Koyu Büyülü Gece Moru) */
   .juicy-card {
     background: rgba(255, 255, 255, 0.92);
@@ -128,3 +335,4 @@
 .dark ::-webkit-scrollbar-thumb {
   background: #7C3AED;
 }
+
