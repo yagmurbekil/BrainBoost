@@ -13,33 +13,23 @@ import {
   getInitialTheme, 
   setStoredTheme 
 } from './utils/storage';
-import { Brain, Play, Clock, Sparkles, Award, Shield } from 'lucide-react';
+import { Play, Trophy, Sparkles, Gamepad2 } from 'lucide-react';
 
 export default function App() {
-  // Tema Durumu (Problem 4 Çözümü)
   const [theme, setTheme] = useState(getInitialTheme);
-  
-  // Misafir Kullanıcı Profili (Problem 1 Çözümü)
   const [user, setUser] = useState(getStoredUser);
-  
-  // Navigasyon ve Ekran Yönetimi
   const [currentTab, setCurrentTab] = useState('dashboard'); // 'dashboard' | 'games' | 'stats'
   const [activeGame, setActiveGame] = useState(null); // null | 'memory-matrix' | 'speed-match'
-  
-  // Streak Freeze Modal (Problem 3 Çözümü)
   const [isStreakModalOpen, setIsStreakModalOpen] = useState(false);
-  
-  // Bildirim (Toast) Mesajı
   const [toastMessage, setToastMessage] = useState('');
 
   const triggerToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => {
       setToastMessage('');
-    }, 3500);
+    }, 3000);
   };
 
-  // Temayı Başlat ve Değiştir
   useEffect(() => {
     setStoredTheme(theme);
   }, [theme]);
@@ -49,55 +39,63 @@ export default function App() {
     setTheme(nextTheme);
   };
 
-  // Oyuna Başla
   const handleStartGame = (gameId) => {
     setActiveGame(gameId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Oyunu Bitir ve Puanı Kaydet
   const handleGameFinish = async (score, accuracy, level) => {
     if (!activeGame) return;
     const updatedUser = await saveGameScore(activeGame, score, accuracy, level);
     setUser(updatedUser);
-    triggerToast(`Tebrikler! +${score} Puan kazandınız.`);
+    triggerToast(`Tebrikler! +${score} Puan kazandınız! 🌟`);
   };
 
-  // Swap & Skip (Problem 2 Çözümü)
   const handleSwapWorkout = (slotIndex) => {
     const { updatedUser, swappedGame } = swapWorkout(slotIndex);
     setUser(updatedUser);
-    triggerToast(`Egzersiz değiştirildi: Yeni oyun "${swappedGame.title}"`);
+    triggerToast(`Yeni Oyun: "${swappedGame.title}" eklendi! 🎮`);
   };
 
-  // Streak Freeze Aktifleştir (Problem 3 Çözümü)
   const handleActivateFreeze = async () => {
     const result = await activateStreakFreeze();
     if (result.success) {
       setUser(result.updatedUser);
-      triggerToast('Streak Freeze kalkanı aktifleştirildi!');
+      triggerToast('Buz Kalkanı hazır! Serin güvende. ❄️');
     }
     return result;
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-darkbg-900 text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-gradient-to-br from-[#E0E7FF] via-[#EDE9FE] to-[#FCE7F3] dark:bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] dark:from-[#2E1065] dark:via-[#0F172A] dark:to-[#020617] text-[#4C1D95] dark:text-[#E0E7FF] flex flex-col font-sans transition-colors duration-300 relative overflow-x-hidden">
       
-      {/* Üst Menü */}
-      <Navbar 
-        user={user}
-        theme={theme}
-        toggleTheme={toggleTheme}
-        openStreakModal={() => setIsStreakModalOpen(true)}
-        currentTab={currentTab}
-        setCurrentTab={setCurrentTab}
-        onNavigateHome={() => setActiveGame(null)}
-      />
+      {/* BÜYÜLÜ GECE & GÖKYÜZÜ DERİNLİK IŞIKLARI (Ambient Aurora Glows) */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none">
+        {/* Üst Sağ Gece Işıltısı */}
+        <div className="absolute -top-32 -right-32 w-96 h-96 bg-purple-400/20 dark:bg-purple-600/25 rounded-full blur-[100px] animate-pulse-subtle" />
+        {/* Alt Sol Gece Işıltısı */}
+        <div className="absolute top-1/2 -left-32 w-96 h-96 bg-pink-400/20 dark:bg-indigo-600/20 rounded-full blur-[110px]" />
+        {/* En Alt Mavi Işıltı */}
+        <div className="absolute -bottom-24 right-1/4 w-80 h-80 bg-blue-400/15 dark:bg-cyan-600/15 rounded-full blur-[90px]" />
+      </div>
 
-      {/* Ana İçerik Alanı */}
-      <main className="flex-1 pb-16">
+      {/* Mind Mosaic Navbar */}
+      <div className="relative z-10">
+        <Navbar 
+          user={user}
+          theme={theme}
+          toggleTheme={toggleTheme}
+          openStreakModal={() => setIsStreakModalOpen(true)}
+          currentTab={currentTab}
+          setCurrentTab={setCurrentTab}
+          onNavigateHome={() => setActiveGame(null)}
+        />
+      </div>
+
+      {/* Ana Ekran */}
+      <main className="flex-1 pb-16 relative z-10">
         
-        {/* 1. AKTİF OYUN EKRANLARI */}
+        {/* 1. OYUN EKRANLARI */}
         {activeGame === 'memory-matrix' && (
           <MemoryMatrix 
             onFinish={(score, acc, lvl) => handleGameFinish(score, acc, lvl)}
@@ -112,7 +110,7 @@ export default function App() {
           />
         )}
 
-        {/* 2. DASHBOARD / GÜNLÜK ANTRENMAN */}
+        {/* 2. GÜNLÜK MACERA (DASHBOARD) */}
         {!activeGame && currentTab === 'dashboard' && (
           <Dashboard 
             user={user}
@@ -123,48 +121,53 @@ export default function App() {
           />
         )}
 
-        {/* 3. TÜM OYUNLAR HAVUZU */}
+        {/* 3. OYUN ODASI (TÜM OYUNLAR) */}
         {!activeGame && currentTab === 'games' && (
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-            <div>
-              <h2 className="text-2xl font-black text-slate-800 dark:text-white">
-                Tüm Bilişsel Egzersiz Havuzu
-              </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                Swap algoritmasında yer alan tüm egzersizleri keşfedin ve doğrudan pratik yapın.
-              </p>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6 animate-fade-in">
+            <div className="p-6 rounded-3xl bg-white/80 dark:bg-[#1E1B4B]/80 border-2 border-white dark:border-purple-500/30 shadow-sm backdrop-blur-md flex items-center justify-between">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-pink-600 dark:from-purple-300 dark:to-pink-400">
+                  Mind Mosaic Oyun Odası
+                </h2>
+                <p className="text-xs sm:text-sm font-bold text-purple-800/80 dark:text-indigo-200 mt-1">
+                  İstediğin oyunu seç, dilediğin kadar pratik yap ve rekor kır!
+                </p>
+              </div>
+              <div className="w-12 h-12 rounded-2xl bg-amber-400 text-white flex items-center justify-center shadow-md border-2 border-white">
+                <Gamepad2 className="w-6 h-6 stroke-[2.5]" />
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {INITIAL_GAMES.map((game) => (
                 <div 
                   key={game.id}
-                  className="rounded-3xl p-6 glass-card border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:shadow-xl transition-all"
+                  className="juicy-card p-5 flex flex-col justify-between hover:scale-102 transition-transform duration-200"
                 >
                   <div>
-                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${game.tagColor}`}>
+                    <span className="text-[11px] font-black px-2.5 py-1 rounded-xl bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-200 border border-purple-200 dark:border-purple-700/60">
                       {game.category}
                     </span>
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-white mt-3">
+                    <h3 className="text-lg font-black text-purple-950 dark:text-white mt-3">
                       {game.title}
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                    <p className="text-xs font-bold text-purple-800/80 dark:text-indigo-200/85 mt-1.5 leading-relaxed">
                       {game.shortDesc}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                    <span className="text-xs text-slate-400 font-medium">{game.duration}</span>
+                  <div className="mt-5 pt-3 border-t-2 border-purple-100 dark:border-purple-800/50 flex items-center justify-between text-xs">
+                    <span className="font-extrabold text-purple-600 dark:text-purple-300">{game.duration}</span>
                     {game.isPlayable ? (
                       <button
                         onClick={() => handleStartGame(game.id)}
-                        className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md ${game.accentColor}`}
+                        className="btn-play-primary text-xs px-4 py-2 rounded-xl flex items-center gap-1 cursor-pointer"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
-                        <span>Oyna</span>
+                        <span>OYNA</span>
                       </button>
                     ) : (
-                      <span className="text-[11px] text-amber-500 font-semibold">Yakında</span>
+                      <span className="text-amber-500 dark:text-amber-400 font-black">YAKINDA</span>
                     )}
                   </div>
                 </div>
@@ -173,42 +176,48 @@ export default function App() {
           </div>
         )}
 
-        {/* 4. BPI & İSTATİSTİK DETAYLARI */}
+        {/* 4. KUPALAR & İSTATİSTİKLER */}
         {!activeGame && currentTab === 'stats' && (
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-            <div className="text-center max-w-lg mx-auto mb-8">
-              <h2 className="text-2xl font-black text-slate-800 dark:text-white">
-                Bilişsel Performans Karnesi (BPI)
-              </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Düzenli egzersiz zihinsel hız ve hafızayı geliştirir. Misafir modundaki tüm verileriniz güvendedir.
-              </p>
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6 animate-fade-in">
+            <div className="p-6 rounded-3xl bg-white/80 dark:bg-[#1E1B4B]/80 border-2 border-white dark:border-purple-500/30 shadow-sm backdrop-blur-md flex items-center justify-between">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-pink-600 dark:from-purple-300 dark:to-pink-400">
+                  Şampiyonluk Kupası (BPI)
+                </h2>
+                <p className="text-xs sm:text-sm font-bold text-purple-800/80 dark:text-indigo-200 mt-1">
+                  Zeka puanların, tamamlanan bulmacaların ve zaferlerin.
+                </p>
+              </div>
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-300 text-white flex items-center justify-center shadow-md border-2 border-white">
+                <Trophy className="w-6 h-6 fill-white" />
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-              <div className="p-6 rounded-3xl glass-card border border-slate-200 dark:border-slate-800">
-                <span className="text-xs text-slate-400 font-medium uppercase tracking-wider block">Genel Skor</span>
-                <span className="text-4xl font-black text-brand-600 dark:text-brand-400 mt-1 block">{user.bpiScore}</span>
-                <span className="text-xs text-emerald-500 font-semibold mt-2 inline-block">Üstün Seviye</span>
+              <div className="juicy-card p-6">
+                <span className="text-xs text-purple-500 dark:text-indigo-300 font-black uppercase tracking-wider block">Toplam Beyin Puanı</span>
+                <span className="text-4xl font-black text-pink-600 dark:text-pink-400 mt-1 block">{user.bpiScore}</span>
+                <span className="text-xs text-emerald-600 dark:text-emerald-400 font-extrabold mt-1 inline-block">1500 Üzerinden</span>
               </div>
-              <div className="p-6 rounded-3xl glass-card border border-slate-200 dark:border-slate-800">
-                <span className="text-xs text-slate-400 font-medium uppercase tracking-wider block">Aktif Seri</span>
-                <span className="text-4xl font-black text-amber-500 mt-1 block">{user.streak} Gün</span>
-                <span className="text-xs text-slate-400 mt-2 inline-block">Kalkan Korumalı</span>
+              <div className="juicy-card p-6">
+                <span className="text-xs text-purple-500 dark:text-indigo-300 font-black uppercase tracking-wider block">Aktif Seri</span>
+                <span className="text-4xl font-black text-amber-500 dark:text-amber-400 mt-1 block">{user.streak} Gün</span>
+                <span className="text-xs text-purple-600 dark:text-purple-300 font-extrabold mt-1 inline-block">Buz Kalkanı Korumalı</span>
               </div>
-              <div className="p-6 rounded-3xl glass-card border border-slate-200 dark:border-slate-800">
-                <span className="text-xs text-slate-400 font-medium uppercase tracking-wider block">Toplam Egzersiz</span>
-                <span className="text-4xl font-black text-indigo-500 mt-1 block">{user.history?.length || 0}</span>
-                <span className="text-xs text-slate-400 mt-2 inline-block">Tamamlandı</span>
+              <div className="juicy-card p-6">
+                <span className="text-xs text-purple-500 dark:text-indigo-300 font-black uppercase tracking-wider block">Çözülen Oyunlar</span>
+                <span className="text-4xl font-black text-purple-600 dark:text-purple-300 mt-1 block">{user.history?.length || 0}</span>
+                <span className="text-xs text-purple-600 dark:text-purple-300 font-extrabold mt-1 inline-block">Bulmaca Tamamlandı</span>
               </div>
             </div>
 
-            <div className="p-6 rounded-3xl glass-card border border-slate-200 dark:border-slate-800">
-              <h3 className="font-bold text-base mb-4 text-slate-800 dark:text-white">
-                Nasıl Hesaplanır?
+            <div className="juicy-card p-6">
+              <h3 className="font-black text-base mb-2 text-purple-950 dark:text-white flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-amber-500" />
+                Puanlar Nasıl Kazanılır?
               </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Brain Performance Index (BPI), Lumosity'nin LPI algoritmasından ilham alarak geliştirilmiştir. Skorunuz her oyunda ulaştığınız seviye, tepki süresi ve hata yapmama yüzdeniz harmanlanarak 300 ile 1500 arasında normalize edilir.
+              <p className="text-xs font-semibold text-purple-800/80 dark:text-indigo-200/90 leading-relaxed">
+                Her oyunda ulaştığın seviye, hata yapmama yüzden ve refleks hızın toplanarak Zeka Skoruna (BPI) eklenir. Düzenli günlük egzersiz yaparak yeni kupaları ve başarı rozetlerini açabilirsin!
               </p>
             </div>
           </div>
@@ -216,7 +225,7 @@ export default function App() {
 
       </main>
 
-      {/* STREAK FREEZE MODALI */}
+      {/* STREAK FREEZE MODAL */}
       <StreakModal 
         isOpen={isStreakModalOpen}
         onClose={() => setIsStreakModalOpen(false)}
@@ -224,10 +233,9 @@ export default function App() {
         onActivateFreeze={handleActivateFreeze}
       />
 
-      {/* Alt Bilgi / Footer */}
-      <footer className="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-400">
-        <p>BrainBoost © 2026 — Modern Bilişsel Egzersiz & Nöro-Antrenman Platformu</p>
-        <p className="mt-1">Tasarım & Mimari: Misafir Modu • Swap & Skip • Streak Freeze • Koyu Mod</p>
+      {/* Sevimli Footer */}
+      <footer className="border-t-2 border-white/60 dark:border-purple-800/30 py-6 text-center text-xs font-black text-purple-600/80 dark:text-indigo-300 relative z-10">
+        <p>Mind Mosaic Casual Puzzle © 2026 — Eğlenceli Beyin Jimnastiği</p>
       </footer>
 
     </div>

@@ -1,14 +1,11 @@
 import React from 'react';
 import { 
   Flame, 
-  Shield, 
   Sun, 
   Moon, 
-  User, 
-  Brain, 
-  Sparkles, 
-  HelpCircle,
-  Snowflake
+  Snowflake, 
+  Gamepad2,
+  Star
 } from 'lucide-react';
 
 export default function Navbar({ 
@@ -21,116 +18,111 @@ export default function Navbar({
   onNavigateHome 
 }) {
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-darkbg-900/80 border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 w-full bg-white/80 dark:bg-[#0F172A]/90 backdrop-blur-md border-b-2 border-white/60 dark:border-purple-800/40 shadow-sm transition-colors duration-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-4">
         
-        {/* Sol: Logo & Marka */}
+        {/* Sol: Logo (Mind Mosaic Pofuduk Başlık) */}
         <div 
           onClick={onNavigateHome}
-          className="flex items-center gap-3 cursor-pointer group select-none"
+          className="flex items-center gap-3 cursor-pointer select-none group"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform duration-200">
-            <Brain className="w-6 h-6 animate-pulse-subtle" />
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-500 to-amber-400 text-white flex items-center justify-center shadow-md shadow-pink-500/25 group-hover:scale-105 group-active:scale-95 transition-transform duration-150 border-2 border-white">
+            <Gamepad2 className="w-5 h-5 stroke-[2.5]" />
           </div>
           <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 dark:from-brand-400 dark:via-indigo-300 dark:to-purple-400 bg-clip-text text-transparent">
-                BrainBoost
-              </span>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 border border-brand-200 dark:border-brand-800 uppercase tracking-wider">
-                PRO
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 -mt-0.5 font-medium hidden sm:block">
-              Akıllı Bilişsel Egzersiz
-            </p>
+            <span className="font-black text-xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] dark:from-[#C084FC] dark:via-[#E879F9] dark:to-[#F472B6] block leading-none">
+              Mind Mosaic
+            </span>
+            <span className="text-[10px] font-extrabold text-amber-500 dark:text-amber-400 tracking-wider flex items-center gap-1 mt-0.5 uppercase">
+              <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
+              Beyin Bulmacası
+            </span>
           </div>
         </div>
 
-        {/* Orta: Sekme Navigasyonu */}
-        <nav className="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 text-sm font-medium">
+        {/* Orta: Oyun Menüsü Butonları */}
+        <nav className="hidden md:flex items-center gap-1.5 p-1 rounded-2xl bg-white/70 dark:bg-purple-950/60 border border-purple-200/50 dark:border-purple-800/50 shadow-inner">
           <button
             onClick={() => { setCurrentTab('dashboard'); onNavigateHome(); }}
-            className={`px-4 py-1.5 rounded-lg transition-all duration-200 ${
+            className={`px-4 py-1.5 rounded-xl font-extrabold text-xs transition-all ${
               currentTab === 'dashboard'
-                ? 'bg-white dark:bg-slate-700 text-brand-600 dark:text-white shadow-sm font-semibold'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-sm'
+                : 'text-purple-900 dark:text-indigo-200 hover:text-purple-700 dark:hover:text-white'
             }`}
           >
-            Günlük Antrenman
+            Maceram
           </button>
           <button
             onClick={() => { setCurrentTab('games'); onNavigateHome(); }}
-            className={`px-4 py-1.5 rounded-lg transition-all duration-200 ${
+            className={`px-4 py-1.5 rounded-xl font-extrabold text-xs transition-all ${
               currentTab === 'games'
-                ? 'bg-white dark:bg-slate-700 text-brand-600 dark:text-white shadow-sm font-semibold'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-sm'
+                : 'text-purple-900 dark:text-indigo-200 hover:text-purple-700 dark:hover:text-white'
             }`}
           >
-            Oyun Havuzu
+            Oyun Odası
           </button>
           <button
             onClick={() => { setCurrentTab('stats'); onNavigateHome(); }}
-            className={`px-4 py-1.5 rounded-lg transition-all duration-200 ${
+            className={`px-4 py-1.5 rounded-xl font-extrabold text-xs transition-all ${
               currentTab === 'stats'
-                ? 'bg-white dark:bg-slate-700 text-brand-600 dark:text-white shadow-sm font-semibold'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-sm'
+                : 'text-purple-900 dark:text-indigo-200 hover:text-purple-700 dark:hover:text-white'
             }`}
           >
-            BPI İstatistikleri
+            Kupalar
           </button>
         </nav>
 
-        {/* Sağ: Streak, Freeze, Guest & Theme Toggle */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/* Sağ: Hap Sayaçlar (Juicy Pills) */}
+        <div className="flex items-center gap-2.5">
           
-          {/* 1. Streak (Seri) Göstergesi */}
+          {/* 1. Ateş / Streak Sayacı */}
           <div 
-            title="Günlük Antrenman Serisi"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/20 text-amber-600 dark:text-amber-400 font-semibold text-xs sm:text-sm select-none"
+            title={`${user.streak} günlük seri!`}
+            className="pill-badge flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 text-white font-black text-xs shadow-md select-none hover:scale-102 transition-transform"
           >
-            <Flame className="w-4 h-4 fill-amber-500 text-amber-500 animate-bounce-subtle" />
-            <span>{user.streak} Gün</span>
+            <Flame className="w-4 h-4 fill-white text-white drop-shadow-xs animate-bounce" />
+            <span className="drop-shadow-xs">{user.streak} GÜN</span>
           </div>
 
-          {/* 2. Streak Freeze Kalkanı (Problem 3 Çözümü) */}
+          {/* 2. Streak Freeze / Buz Sayacı */}
           <button
             onClick={openStreakModal}
-            title="Streak Freeze (Seri Dondurma Kalkanı)"
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-medium text-xs sm:text-sm transition-all duration-200 ${
+            title="Seri Koruma Kalkanı"
+            className={`pill-badge flex items-center gap-1.5 px-3 py-1.5 rounded-full font-black text-xs transition-all active:scale-95 cursor-pointer ${
               user.freezeActive
-                ? 'bg-cyan-500/20 border-cyan-400 text-cyan-600 dark:text-cyan-300 shadow-sm shadow-cyan-500/20'
+                ? 'bg-gradient-to-r from-cyan-400 to-blue-500 text-white animate-pulse shadow-cyan-400/30'
                 : user.streakFreezes > 0
-                ? 'bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800 text-sky-600 dark:text-sky-400 hover:bg-sky-100 dark:hover:bg-sky-900/50'
-                : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400'
+                ? 'bg-gradient-to-r from-sky-400 to-blue-500 text-white shadow-sm'
+                : 'bg-slate-200 dark:bg-purple-950 text-slate-400'
             }`}
           >
-            <Snowflake className={`w-4 h-4 ${user.freezeActive ? 'animate-spin' : ''}`} style={{ animationDuration: '6s' }} />
+            <Snowflake className="w-3.5 h-3.5 text-white" />
             <span className="hidden sm:inline">
-              {user.freezeActive ? 'Kalkan Aktif' : `${user.streakFreezes} Dondurucu`}
+              {user.freezeActive ? 'KALKAN AKTİF' : `${user.streakFreezes} BUZ`}
             </span>
           </button>
 
-          {/* 3. Misafir Modu Rozeti (Problem 1 Çözümü) */}
+          {/* 3. Misafir Rozeti */}
           <div 
-            title="Misafir Modundasınız. Kayıt gerekmez, verileriniz tarayıcınızda ve yerel olarak korunur."
-            className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/70 text-xs text-slate-600 dark:text-slate-300"
+            title="Misafir Modu: Hesaba gerek yok!"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-100 dark:bg-purple-950/80 text-purple-700 dark:text-purple-200 text-xs font-black border-2 border-white dark:border-purple-700/50 shadow-xs"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-            <span className="font-medium">Misafir Modu</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+            <span>MİSAFİR</span>
           </div>
 
-          {/* 4. Dark Mode / Light Mode Butonu (Problem 4 Çözümü) */}
+          {/* 4. Tema Düğmesi */}
           <button
             onClick={toggleTheme}
-            aria-label="Karanlık/Aydınlık Mod Değiştir"
-            title={theme === 'dark' ? 'Göz yormayan Aydınlık Moda Geç' : 'Gece Kullanımı için Karanlık Moda Geç'}
-            className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all duration-200"
+            aria-label="Işık/Karanlık mod"
+            className="p-2 rounded-2xl bg-white dark:bg-[#1E1B4B] border-2 border-purple-200/60 dark:border-purple-700/60 text-purple-600 dark:text-amber-400 hover:scale-105 active:scale-95 transition-all shadow-xs cursor-pointer"
           >
             {theme === 'dark' ? (
-              <Sun className="w-5 h-5 text-amber-400 transition-transform duration-300 rotate-0 hover:rotate-90" />
+              <Sun className="w-4 h-4 text-amber-400" />
             ) : (
-              <Moon className="w-5 h-5 text-indigo-600 transition-transform duration-300 rotate-0 hover:-rotate-12" />
+              <Moon className="w-4 h-4 text-purple-600" />
             )}
           </button>
 
