@@ -32,6 +32,12 @@ export default function App() {
 
   useEffect(() => {
     setStoredTheme(theme);
+    // Tailwind dark mod sınıfını HTML kök etiketine yansıt
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
   }, [theme]);
 
   const toggleTheme = () => {
@@ -67,19 +73,26 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#E0E7FF] via-[#EDE9FE] to-[#FCE7F3] dark:bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] dark:from-[#2E1065] dark:via-[#0F172A] dark:to-[#020617] text-[#4C1D95] dark:text-[#E0E7FF] flex flex-col font-sans transition-colors duration-300 relative overflow-x-hidden">
+    <div 
+      className="min-h-screen bg-cover bg-center bg-fixed relative flex flex-col font-sans transition-colors duration-500 overflow-x-hidden selection:bg-pink-300 selection:text-purple-900"
+      style={{ backgroundImage: "url('/pattern-bg.jpg')" }}
+    >
       
-      {/* BÜYÜLÜ GECE & GÖKYÜZÜ DERİNLİK IŞIKLARI (Ambient Aurora Glows) */}
+      {/* 
+        ÇİFT KATMANLI AKILLI FİLTRE (OVERLAY):
+        - Açık Modda: %35 şeffaf beyaz/lila süt örtüsü -> Dalgalı desen tatlıca görünür, gözü yormaz.
+        - Koyu Modda: %82 şeffaf gece moru/lacivert örtü -> Desen gece parıltısına dönüşür, beyaz patlamaları yok eder.
+      */}
+      <div className="fixed inset-0 pointer-events-none bg-white/35 dark:bg-[#0B091A]/85 backdrop-blur-[1px] transition-colors duration-500 z-0" />
+
+      {/* AMBIENT AURORA GLOWS (Gece parıltı küreleri) */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none">
-        {/* Üst Sağ Gece Işıltısı */}
         <div className="absolute -top-32 -right-32 w-96 h-96 bg-purple-400/20 dark:bg-purple-600/25 rounded-full blur-[100px] animate-pulse-subtle" />
-        {/* Alt Sol Gece Işıltısı */}
-        <div className="absolute top-1/2 -left-32 w-96 h-96 bg-pink-400/20 dark:bg-indigo-600/20 rounded-full blur-[110px]" />
-        {/* En Alt Mavi Işıltı */}
+        <div className="absolute top-1/2 -left-32 w-96 h-96 bg-pink-400/20 dark:bg-indigo-600/25 rounded-full blur-[110px]" />
         <div className="absolute -bottom-24 right-1/4 w-80 h-80 bg-blue-400/15 dark:bg-cyan-600/15 rounded-full blur-[90px]" />
       </div>
 
-      {/* Mind Mosaic Navbar */}
+      {/* NAVBAR */}
       <div className="relative z-10">
         <Navbar 
           user={user}
@@ -92,7 +105,7 @@ export default function App() {
         />
       </div>
 
-      {/* Ana Ekran */}
+      {/* ANA İÇERİK ALANI */}
       <main className="flex-1 pb-16 relative z-10">
         
         {/* 1. OYUN EKRANLARI */}
@@ -124,12 +137,12 @@ export default function App() {
         {/* 3. OYUN ODASI (TÜM OYUNLAR) */}
         {!activeGame && currentTab === 'games' && (
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6 animate-fade-in">
-            <div className="p-6 rounded-3xl bg-white/80 dark:bg-[#1E1B4B]/80 border-2 border-white dark:border-purple-500/30 shadow-sm backdrop-blur-md flex items-center justify-between">
+            <div className="p-6 rounded-3xl bg-white/90 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-lg backdrop-blur-md flex items-center justify-between transition-colors">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-pink-600 dark:from-purple-300 dark:to-pink-400">
                   Mind Mosaic Oyun Odası
                 </h2>
-                <p className="text-xs sm:text-sm font-bold text-purple-800/80 dark:text-indigo-200 mt-1">
+                <p className="text-xs sm:text-sm font-bold text-purple-900/80 dark:text-purple-200 mt-1">
                   İstediğin oyunu seç, dilediğin kadar pratik yap ve rekor kır!
                 </p>
               </div>
@@ -142,26 +155,26 @@ export default function App() {
               {INITIAL_GAMES.map((game) => (
                 <div 
                   key={game.id}
-                  className="juicy-card p-5 flex flex-col justify-between hover:scale-102 transition-transform duration-200"
+                  className="p-5 rounded-3xl bg-white/95 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-md hover:shadow-xl flex flex-col justify-between hover:scale-[1.02] transition-all duration-200"
                 >
                   <div>
-                    <span className="text-[11px] font-black px-2.5 py-1 rounded-xl bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-200 border border-purple-200 dark:border-purple-700/60">
+                    <span className="text-[11px] font-black px-2.5 py-1 rounded-xl bg-purple-100 dark:bg-purple-900/70 text-purple-700 dark:text-purple-200 border border-purple-200 dark:border-purple-600/60 inline-block">
                       {game.category}
                     </span>
                     <h3 className="text-lg font-black text-purple-950 dark:text-white mt-3">
                       {game.title}
                     </h3>
-                    <p className="text-xs font-bold text-purple-800/80 dark:text-indigo-200/85 mt-1.5 leading-relaxed">
+                    <p className="text-xs font-bold text-purple-800/80 dark:text-indigo-200 mt-1.5 leading-relaxed">
                       {game.shortDesc}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-3 border-t-2 border-purple-100 dark:border-purple-800/50 flex items-center justify-between text-xs">
+                  <div className="mt-5 pt-3 border-t-2 border-purple-100 dark:border-purple-800/60 flex items-center justify-between text-xs">
                     <span className="font-extrabold text-purple-600 dark:text-purple-300">{game.duration}</span>
                     {game.isPlayable ? (
                       <button
                         onClick={() => handleStartGame(game.id)}
-                        className="btn-play-primary text-xs px-4 py-2 rounded-xl flex items-center gap-1 cursor-pointer"
+                        className="bg-gradient-to-r from-pink-500 to-rose-500 text-white font-extrabold text-xs px-4 py-2 rounded-xl border-b-4 border-rose-700 active:border-b-0 active:translate-y-1 transition-all shadow-md flex items-center gap-1 cursor-pointer hover:brightness-105"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>OYNA</span>
@@ -179,12 +192,12 @@ export default function App() {
         {/* 4. KUPALAR & İSTATİSTİKLER */}
         {!activeGame && currentTab === 'stats' && (
           <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6 animate-fade-in">
-            <div className="p-6 rounded-3xl bg-white/80 dark:bg-[#1E1B4B]/80 border-2 border-white dark:border-purple-500/30 shadow-sm backdrop-blur-md flex items-center justify-between">
+            <div className="p-6 rounded-3xl bg-white/90 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-lg backdrop-blur-md flex items-center justify-between transition-colors">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-pink-600 dark:from-purple-300 dark:to-pink-400">
                   Şampiyonluk Kupası (BPI)
                 </h2>
-                <p className="text-xs sm:text-sm font-bold text-purple-800/80 dark:text-indigo-200 mt-1">
+                <p className="text-xs sm:text-sm font-bold text-purple-900/80 dark:text-purple-200 mt-1">
                   Zeka puanların, tamamlanan bulmacaların ve zaferlerin.
                 </p>
               </div>
@@ -194,29 +207,29 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-              <div className="juicy-card p-6">
-                <span className="text-xs text-purple-500 dark:text-indigo-300 font-black uppercase tracking-wider block">Toplam Beyin Puanı</span>
+              <div className="p-6 rounded-3xl bg-white/95 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-md">
+                <span className="text-xs text-purple-600 dark:text-indigo-300 font-black uppercase tracking-wider block">Toplam Beyin Puanı</span>
                 <span className="text-4xl font-black text-pink-600 dark:text-pink-400 mt-1 block">{user.bpiScore}</span>
                 <span className="text-xs text-emerald-600 dark:text-emerald-400 font-extrabold mt-1 inline-block">1500 Üzerinden</span>
               </div>
-              <div className="juicy-card p-6">
-                <span className="text-xs text-purple-500 dark:text-indigo-300 font-black uppercase tracking-wider block">Aktif Seri</span>
+              <div className="p-6 rounded-3xl bg-white/95 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-md">
+                <span className="text-xs text-purple-600 dark:text-indigo-300 font-black uppercase tracking-wider block">Aktif Seri</span>
                 <span className="text-4xl font-black text-amber-500 dark:text-amber-400 mt-1 block">{user.streak} Gün</span>
                 <span className="text-xs text-purple-600 dark:text-purple-300 font-extrabold mt-1 inline-block">Buz Kalkanı Korumalı</span>
               </div>
-              <div className="juicy-card p-6">
-                <span className="text-xs text-purple-500 dark:text-indigo-300 font-black uppercase tracking-wider block">Çözülen Oyunlar</span>
+              <div className="p-6 rounded-3xl bg-white/95 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-md">
+                <span className="text-xs text-purple-600 dark:text-indigo-300 font-black uppercase tracking-wider block">Çözülen Oyunlar</span>
                 <span className="text-4xl font-black text-purple-600 dark:text-purple-300 mt-1 block">{user.history?.length || 0}</span>
                 <span className="text-xs text-purple-600 dark:text-purple-300 font-extrabold mt-1 inline-block">Bulmaca Tamamlandı</span>
               </div>
             </div>
 
-            <div className="juicy-card p-6">
+            <div className="p-6 rounded-3xl bg-white/95 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-md">
               <h3 className="font-black text-base mb-2 text-purple-950 dark:text-white flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-amber-500" />
                 Puanlar Nasıl Kazanılır?
               </h3>
-              <p className="text-xs font-semibold text-purple-800/80 dark:text-indigo-200/90 leading-relaxed">
+              <p className="text-xs font-semibold text-purple-900/80 dark:text-indigo-200 leading-relaxed">
                 Her oyunda ulaştığın seviye, hata yapmama yüzden ve refleks hızın toplanarak Zeka Skoruna (BPI) eklenir. Düzenli günlük egzersiz yaparak yeni kupaları ve başarı rozetlerini açabilirsin!
               </p>
             </div>
@@ -233,8 +246,8 @@ export default function App() {
         onActivateFreeze={handleActivateFreeze}
       />
 
-      {/* Sevimli Footer */}
-      <footer className="border-t-2 border-white/60 dark:border-purple-800/30 py-6 text-center text-xs font-black text-purple-600/80 dark:text-indigo-300 relative z-10">
+      {/* FOOTER */}
+      <footer className="border-t-2 border-white/60 dark:border-purple-800/40 py-6 text-center text-xs font-black text-purple-700/90 dark:text-indigo-300 relative z-10 bg-white/20 dark:bg-black/20 backdrop-blur-sm">
         <p>Mind Mosaic Casual Puzzle © 2026 — Eğlenceli Beyin Jimnastiği</p>
       </footer>
 
