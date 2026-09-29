@@ -91,6 +91,10 @@ export const saveGameScore = async (gameId, score, accuracy = 100, level = 1) =>
   const gameTitle = targetGame ? targetGame.title : gameId;
   const categoryGroup = targetGame ? targetGame.categoryGroup : 'Hafıza';
 
+  const numScore = Number(score) || 0;
+  const numAccuracy = Math.max(1, Math.min(100, Math.round(Number(accuracy)) || 100));
+  const numLevel = Math.max(1, Math.min(10, Math.round(Number(level)) || 1));
+
   // Streak güncellemesi
   let newStreak = user.streak;
   if (user.lastPlayedDate !== todayStr) {
@@ -100,11 +104,29 @@ export const saveGameScore = async (gameId, score, accuracy = 100, level = 1) =>
   // Günlük tamamlanan listesine ekle
   const completedToday = Array.from(new Set([...user.completedToday, gameId]));
 
-  // BPI (Brain Performance Index) Artışı
-  const bonus = Math.round((score / 150) * (accuracy / 100) * 10);
+  // Geçmiş skorları ve en iyi performansı analiz et
+  const categoryHistory = (user.history || []).filter(h => 
+    h.gameId === gameId || (INITIAL_GAMES.find(g => g.id === h.gameId)?.categoryGroup === categoryGroup)
+  );
+  const pastScores = categoryHistory.map(h => Number(h.score) || 0);
+  const bestPastScore = pastScores.length > 0 ? Math.max(...pastScores) : 0;
+  const isPersonalBest = numScore > bestPastScore && bestPastScore > 0;
+
+  // BPI (Brain Performance Index) ve Kategori Puanı Artışı
+  // Her tamamlanan oyun zihinsel egzersiz olarak anlamlı bir artış sağlar (+10 ile +50 arası)
+  const currentCatScore = user.categoryScores[categoryGroup] || 700;
+  const baseBoost = isPersonalBest ? 28 : (numScore >= 2000 ? 20 : 14);
+  const accuracyFactor = (numAccuracy / 100);
+  const levelBonus = numLevel * 2;
+  const scoreFactor = Math.min(15, Math.floor(numScore / 400));
+
+  const categoryIncrease = Math.max(10, Math.min(50, Math.round(
+    (baseBoost + levelBonus) * accuracyFactor + scoreFactor
+  )));
+
   const updatedCategoryScores = {
     ...user.categoryScores,
-    [categoryGroup]: Math.min(1500, Math.max(300, (user.categoryScores[categoryGroup] || 700) + bonus))
+    [categoryGroup]: Math.min(1500, Math.max(300, currentCatScore + categoryIncrease))
   };
 
   const cats = Object.values(updatedCategoryScores);
@@ -114,9 +136,9 @@ export const saveGameScore = async (gameId, score, accuracy = 100, level = 1) =>
     id: `score_${Date.now()}`,
     gameId,
     gameTitle,
-    score: Number(score),
-    accuracy: Number(accuracy),
-    level: Number(level),
+    score: numScore,
+    accuracy: numAccuracy,
+    level: numLevel,
     date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
     timestamp: Date.now()
   };
@@ -129,7 +151,7 @@ export const saveGameScore = async (gameId, score, accuracy = 100, level = 1) =>
     completedToday,
     bpiScore: newBpi,
     categoryScores: updatedCategoryScores,
-    history: [newHistoryItem, ...user.history.slice(0, 19)] // Son 20 skoru tut
+    history: [newHistoryItem, ...(user.history || []).slice(0, 19)] // Son 20 skoru tut
   };
 
   saveStoredUser(updatedUser);
@@ -142,9 +164,9 @@ export const saveGameScore = async (gameId, score, accuracy = 100, level = 1) =>
       body: JSON.stringify({
         guestId: user.guestId,
         gameId,
-        score,
-        accuracy,
-        level
+        score: numScore,
+        accuracy: numAccuracy,
+        level: numLevel
       })
     });
   } catch (apiErr) {

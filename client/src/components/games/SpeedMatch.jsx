@@ -33,6 +33,7 @@ export default function SpeedMatch({ onFinish, onBack }) {
 
   const totalAnswersRef = useRef(0);
   const correctAnswersRef = useRef(0);
+  const scoreRef = useRef(0);
   const timerRef = useRef(null);
 
   const generateNewPrompt = useCallback(() => {
@@ -54,7 +55,29 @@ export default function SpeedMatch({ onFinish, onBack }) {
     });
   }, []);
 
+  const endGame = useCallback(() => {
+    setPhase('gameover');
+    const finalScore = scoreRef.current;
+    const accuracy = totalAnswersRef.current > 0
+      ? Math.round((correctAnswersRef.current / totalAnswersRef.current) * 100)
+      : 100;
+    const dynamicLevel = Math.min(10, Math.max(1, Math.floor(correctAnswersRef.current / 3) + 1));
+
+    try {
+      confetti({
+        particleCount: 70,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    } catch (e) {
+      // Confetti fallback
+    }
+
+    onFinish(finalScore, accuracy, dynamicLevel);
+  }, [onFinish]);
+
   const handleStartGame = () => {
+    scoreRef.current = 0;
     setScore(0);
     setCombo(0);
     setMaxCombo(0);
@@ -80,7 +103,7 @@ export default function SpeedMatch({ onFinish, onBack }) {
     }, 1000);
 
     return () => clearInterval(timerRef.current);
-  }, [phase]);
+  }, [phase, endGame]);
 
   const handleAnswer = useCallback((userAnswerIsMatch) => {
     if (phase !== 'playing' || !currentPrompt) return;
@@ -96,7 +119,8 @@ export default function SpeedMatch({ onFinish, onBack }) {
 
       const multiplier = Math.min(1 + newCombo * 0.2, 3.0);
       const points = Math.round(100 * multiplier);
-      setScore(prev => prev + points);
+      scoreRef.current += points;
+      setScore(scoreRef.current);
 
       setFeedbackEffect('correct');
     } else {
@@ -125,21 +149,6 @@ export default function SpeedMatch({ onFinish, onBack }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [phase, handleAnswer]);
 
-  const endGame = () => {
-    setPhase('gameover');
-    const accuracy = totalAnswersRef.current > 0
-      ? Math.round((correctAnswersRef.current / totalAnswersRef.current) * 100)
-      : 100;
-
-    confetti({
-      particleCount: 70,
-      spread: 70,
-      origin: { y: 0.6 }
-    });
-
-    onFinish(score, accuracy, Math.max(1, Math.floor(score / 500)));
-  };
-
   return (
     <div className="max-w-xl mx-auto px-4 py-8 animate-fade-in">
       
@@ -154,10 +163,10 @@ export default function SpeedMatch({ onFinish, onBack }) {
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="pill-badge flex items-center gap-1 px-3 py-1 rounded-full bg-white dark:bg-purple-900 text-xs font-black">
-            <Clock className={`w-3.5 h-3.5 ${timeLeft <= 5 ? 'text-pink-500 animate-pulse' : 'text-purple-500'}`} />
-            <span className={timeLeft <= 5 ? 'text-pink-600 font-extrabold text-sm' : 'text-purple-900 dark:text-white'}>
-              {timeLeft} sn
+          <div className="pill-badge flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-purple-900 text-xs font-black">
+            <Clock className={`w-3.5 h-3.5 ${timeLeft <= 5 && phase === 'playing' ? 'text-pink-500 animate-pulse' : 'text-purple-500'}`} />
+            <span className={timeLeft <= 5 && phase === 'playing' ? 'text-pink-600 font-extrabold text-sm' : 'text-purple-900 dark:text-white'}>
+              {phase === 'gameover' ? 'Toplam Süre: 30 sn' : `${timeLeft} sn`}
             </span>
           </div>
 

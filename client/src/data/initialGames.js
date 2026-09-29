@@ -41,7 +41,7 @@ export const INITIAL_GAMES = [
     category: 'Problem Çözme',
     categoryGroup: 'Problem Çözme',
     difficulty: 'Orta',
-    duration: '60 sn',
+    duration: '30 sn',
     shortDesc: 'Zamana karşı ardışık 4 işlem serisi.',
     description: 'Ekrana gelen dinamik matematik eşitliklerini zihinden çözüp en doğru sonucu zaman bitmeden bul.',
     cognitiveBenefit: 'Sayısal akıcılık, zihinsel işlem hızı ve mantıksal kavrayış derinliğini pekiştirir.',
@@ -51,8 +51,7 @@ export const INITIAL_GAMES = [
     accentColor: 'bg-amber-600 hover:bg-amber-700 text-white',
     tagColor: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
     iconName: 'Calculator',
-    isPlayable: false,
-    comingSoonNote: 'Çok Yakında: Gelecek güncellemede eklenecektir'
+    isPlayable: true
   },
   {
     id: 'focus-tracker',
@@ -60,7 +59,7 @@ export const INITIAL_GAMES = [
     category: 'Görsel Dikkat',
     categoryGroup: 'Görsel Dikkat',
     difficulty: 'Zor',
-    duration: '90 sn',
+    duration: '~45 sn',
     shortDesc: 'Hareket eden küreler arasından hedefi izle.',
     description: 'Göz hizanızda serbestçe süzülen birden çok nesne arasından belirlenen hedefleri gözünü ayırmadan takip et.',
     cognitiveBenefit: 'Dinamik görsel dikkat alanı ve çoklu nesne takibi (MOT) refleksini güçlendirir.',
@@ -70,8 +69,7 @@ export const INITIAL_GAMES = [
     accentColor: 'bg-rose-600 hover:bg-rose-700 text-white',
     tagColor: 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300',
     iconName: 'Eye',
-    isPlayable: false,
-    comingSoonNote: 'Çok Yakında: Gelecek güncellemede eklenecektir'
+    isPlayable: true
   }
 ];
 

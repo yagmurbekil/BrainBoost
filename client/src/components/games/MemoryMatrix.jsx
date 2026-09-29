@@ -27,6 +27,7 @@ export default function MemoryMatrix({ onFinish, onBack }) {
 
   const totalClicksRef = useRef(0);
   const correctClicksRef = useRef(0);
+  const scoreRef = useRef(0);
 
   const startNewRound = (nextLevel = level) => {
     const indices = [];
@@ -53,6 +54,7 @@ export default function MemoryMatrix({ onFinish, onBack }) {
   const handleStartGame = () => {
     setLevel(1);
     setLives(3);
+    scoreRef.current = 0;
     setScore(0);
     totalClicksRef.current = 0;
     correctClicksRef.current = 0;
@@ -69,7 +71,9 @@ export default function MemoryMatrix({ onFinish, onBack }) {
       correctClicksRef.current += 1;
       const newSelected = [...selectedIndices, index];
       setSelectedIndices(newSelected);
-      setScore(prev => prev + 100 * level);
+      const earned = 100 * level;
+      scoreRef.current += earned;
+      setScore(scoreRef.current);
 
       if (newSelected.length === targetIndices.length) {
         setPhase('round-success');
@@ -93,17 +97,22 @@ export default function MemoryMatrix({ onFinish, onBack }) {
 
   const handleGameOver = () => {
     setPhase('gameover');
+    const finalScore = scoreRef.current;
     const accuracy = totalClicksRef.current > 0 
       ? Math.round((correctClicksRef.current / totalClicksRef.current) * 100) 
       : 100;
 
-    confetti({
-      particleCount: 80,
-      spread: 70,
-      origin: { y: 0.6 }
-    });
+    try {
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    } catch (e) {
+      // Fallback
+    }
 
-    onFinish(score, accuracy, level);
+    onFinish(finalScore, accuracy, level);
   };
 
   return (

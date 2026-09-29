@@ -21,7 +21,7 @@ export default function Navbar({
     <header className="sticky top-0 z-40 w-full bg-white/80 dark:bg-[#0F172A]/90 backdrop-blur-md border-b-2 border-white/60 dark:border-purple-800/40 shadow-sm transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-4">
         
-        {/* Sol: Logo (Mind Mosaic Pofuduk Başlık) */}
+        {/* Sol: Logo (BrainBoost Pofuduk Başlık) */}
         <div 
           onClick={onNavigateHome}
           className="flex items-center gap-3 cursor-pointer select-none group"
@@ -31,11 +31,11 @@ export default function Navbar({
           </div>
           <div>
             <span className="font-black text-xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] dark:from-[#C084FC] dark:via-[#E879F9] dark:to-[#F472B6] block leading-none">
-              Mind Mosaic
+              BrainBoost
             </span>
             <span className="text-[10px] font-extrabold text-amber-500 dark:text-amber-400 tracking-wider flex items-center gap-1 mt-0.5 uppercase">
               <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
-              Beyin Bulmacası
+              Beyin Bulmacaları
             </span>
           </div>
         </div>

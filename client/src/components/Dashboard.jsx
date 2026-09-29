@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { 
   Play, 
   RotateCw, 
+  RotateCcw,
   Check, 
   Clock, 
   Flame, 
@@ -16,7 +17,8 @@ import {
   Sparkles, 
   Gamepad2, 
   Crown, 
-  Heart 
+  Heart,
+  Target
 } from 'lucide-react';
 import { INITIAL_GAMES, getGameById } from '../data/initialGames';
 
@@ -86,7 +88,7 @@ export default function Dashboard({
               ))}
             </div>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white drop-shadow-sm">
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] dark:from-[#C084FC] dark:via-[#E879F9] dark:to-[#F472B6] drop-shadow-sm">
             Günün Beyin Macerası
           </h1>
           <p className="text-sm font-bold text-slate-600 dark:text-indigo-200">
@@ -94,18 +96,44 @@ export default function Dashboard({
           </p>
         </div>
 
-        {/* Yıldızlı Görev Göstergesi */}
-        <div className="flex items-center gap-3 p-3 puzzle-cube-slot z-10">
-          <div className="text-right">
-            <span className="text-[11px] font-black text-purple-600 dark:text-indigo-300 block uppercase tracking-wider">
-              Günün Hedefi
-            </span>
-            <span className="text-lg font-black text-slate-900 dark:text-white">
-              {completedCount} / 2 Tamamlandı
-            </span>
+        {/* Sağ: 3D Blok Izgarası Maskotu & Yıldızlı Görev Göstergesi */}
+        <div className="flex items-center gap-3 z-10">
+          {/* 9'lu 3D Puzzle Blok Izgarası Maskotu / Rozeti */}
+          <div title="BrainBoost 3D Puzzle Matrisi" className="hidden sm:grid grid-cols-3 gap-1.5 p-2 rounded-2xl bg-black/15 dark:bg-[#0B0D1D]/75 border-2 border-white/20 dark:border-[#1C203E] shadow-inner shrink-0 select-none">
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((t) => {
+              const isYellow = t === 0 || t === 4 || t === 8;
+              const isRed = t === 2 || t === 6;
+              const isGreen = t === 1 || t === 7;
+              return (
+                <div 
+                  key={t}
+                  className={`w-4 h-4 sm:w-5 sm:h-5 rounded-md puzzle-block transition-transform hover:scale-115 ${
+                    isYellow 
+                      ? 'puzzle-block-yellow' 
+                      : isRed 
+                      ? 'puzzle-block-red' 
+                      : isGreen 
+                      ? 'puzzle-block-green' 
+                      : 'puzzle-block-blue'
+                  }`}
+                />
+              );
+            })}
           </div>
-          <div className="puzzle-block puzzle-block-yellow w-12 h-12 rounded-2xl flex items-center justify-center text-amber-950 shadow-md">
-            <Star className={`w-7 h-7 ${completedCount >= 2 ? 'fill-amber-950 animate-spin' : 'fill-amber-950/80'}`} style={{ animationDuration: '4s' }} />
+
+          {/* Yıldızlı Görev Göstergesi */}
+          <div className="flex items-center gap-3 p-3 puzzle-cube-slot">
+            <div className="text-right">
+              <span className="text-[11px] font-black text-purple-600 dark:text-indigo-300 block uppercase tracking-wider">
+                Günün Hedefi
+              </span>
+              <span className="text-lg font-black text-slate-900 dark:text-white">
+                {completedCount} / 2 Tamamlandı
+              </span>
+            </div>
+            <div className="puzzle-block puzzle-block-yellow w-12 h-12 rounded-2xl flex items-center justify-center text-amber-950 shadow-md">
+              <Star className={`w-7 h-7 ${completedCount >= 2 ? 'fill-amber-950 animate-spin' : 'fill-amber-950/80'}`} style={{ animationDuration: '4s' }} />
+            </div>
           </div>
         </div>
       </div>
@@ -113,12 +141,10 @@ export default function Dashboard({
       {/* 2. ASİMETRİK OYUN ALANI (3D PRİZMATİK BLOK YUVALARI) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         
-        {/* SOL: BÜYÜK ANA OYUN KARTI (Hafıza Matrisi) */}
-        <div className={`lg:col-span-7 puzzle-slot bg-white/95 dark:bg-[#12142B] border-2 border-white dark:border-[#1F2347] shadow-lg text-slate-900 dark:text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden transition-all duration-200 ${
-          swappingSlot === 0 ? 'opacity-40 scale-[0.98]' : 'opacity-100'
-        }`}>
+        {/* SOL: BÜYÜK ANA OYUN KARTI (Hafıza Matrisi - SABİT ODAK OYUNU) */}
+        <div className="lg:col-span-7 puzzle-slot bg-white/95 dark:bg-[#12142B] border-2 border-white dark:border-[#1F2347] shadow-lg text-slate-900 dark:text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden transition-all duration-200">
           <div>
-            {/* Üst Satır */}
+            {/* Üst Satır - Günün Ana Odak Oyunu Sabittir (Oyunu Değiştir kaldırıldı) */}
             <div className="flex items-center justify-between gap-4 mb-4">
               <div className="flex items-center gap-2">
                 <span className="puzzle-block puzzle-block-purple text-white px-3 py-1 rounded-xl font-extrabold text-xs flex items-center gap-1.5 shadow-sm">
@@ -130,19 +156,9 @@ export default function Dashboard({
                   {primaryGame.duration}
                 </span>
               </div>
-
-              {/* 3D Swap Butonu */}
-              <button
-                onClick={() => handleSwapClick(0)}
-                title="Oyunu Değiştir"
-                className="puzzle-btn puzzle-btn-swap text-xs py-2 px-3.5 rounded-xl flex items-center gap-1.5 cursor-pointer"
-              >
-                <RotateCw className={`w-3.5 h-3.5 ${swappingSlot === 0 ? 'animate-spin' : ''}`} />
-                <span>Oyunu Değiştir</span>
-              </button>
             </div>
 
-            {/* Canlı 3D Prizmatik Mozaik Blok Kartı */}
+            {/* Canlı 3D Prizmatik Mozaik Blok Kartı ve Dinamik Önizleme */}
             <div className="w-full rounded-2xl puzzle-block puzzle-block-blue p-5 text-white shadow-lg mb-6 relative overflow-hidden">
               <div className="flex items-center justify-between gap-4">
                 <div>
@@ -163,28 +179,59 @@ export default function Dashboard({
                   </p>
                 </div>
 
-                {/* 3D Prizmatik Mozaik Blok Izgarası (Block Blast 3x3 Preview) */}
-                <div className="grid grid-cols-3 gap-1.5 p-2 rounded-2xl bg-black/30 dark:bg-[#0B0D1D]/75 border-2 border-white/20 dark:border-[#1C203E] shadow-inner shrink-0">
-                  {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((t) => {
-                    const isYellow = t === 0 || t === 4 || t === 8;
-                    const isRed = t === 2 || t === 6;
-                    const isGreen = t === 1 || t === 7;
-                    return (
-                      <div 
-                        key={t}
-                        className={`w-6 h-6 rounded-lg puzzle-block transition-transform hover:scale-110 ${
-                          isYellow 
-                            ? 'puzzle-block-yellow' 
-                            : isRed 
-                            ? 'puzzle-block-red' 
-                            : isGreen 
-                            ? 'puzzle-block-green' 
-                            : 'puzzle-block-blue'
-                        }`}
-                      />
-                    );
-                  })}
-                </div>
+                {/* Dinamik Oyun Önizleme Simgesi */}
+                {primaryGame.id === 'memory-matrix' && (
+                  <div title="4x4 Mekansal Hafıza Izgarası" className="grid grid-cols-4 gap-1 p-2 rounded-2xl bg-black/30 dark:bg-[#0B0D1D]/75 border-2 border-white/20 dark:border-[#1C203E] shadow-inner shrink-0">
+                    {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((idx) => {
+                      const isLit = [2, 5, 8, 11, 14].includes(idx);
+                      return (
+                        <div
+                          key={idx}
+                          className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-md transition-all ${
+                            isLit
+                              ? 'puzzle-block puzzle-block-yellow shadow-xs'
+                              : 'bg-white/20 dark:bg-white/10 border border-white/20'
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                )}
+
+                {primaryGame.id === 'speed-match' && (
+                  <div title="Canlı Stroop Renk & Kelime Kontrastı" className="p-2.5 rounded-2xl bg-black/30 dark:bg-[#0B0D1D]/75 border-2 border-white/20 dark:border-[#1C203E] shadow-inner shrink-0 flex flex-col items-center justify-center gap-1.5 min-w-[72px]">
+                    <div className="px-2 py-0.5 rounded-lg puzzle-block puzzle-block-green text-white font-black text-xs tracking-wider shadow-xs">
+                      MAVİ
+                    </div>
+                    <div className="px-2 py-0.5 rounded-lg puzzle-block puzzle-block-red text-white font-black text-[11px] tracking-wider shadow-xs">
+                      SARI
+                    </div>
+                  </div>
+                )}
+
+                {primaryGame.id === 'math-blitz' && (
+                  <div title="3D Aritmetik 4 İşlem Rozeti" className="grid grid-cols-2 gap-1.5 p-2 rounded-2xl bg-black/30 dark:bg-[#0B0D1D]/75 border-2 border-white/20 dark:border-[#1C203E] shadow-inner shrink-0">
+                    <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg puzzle-block puzzle-block-yellow text-amber-950 font-black text-xs flex items-center justify-center shadow-xs">+</div>
+                    <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg puzzle-block puzzle-block-red text-white font-black text-xs flex items-center justify-center shadow-xs">−</div>
+                    <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg puzzle-block puzzle-block-green text-white font-black text-xs flex items-center justify-center shadow-xs">×</div>
+                    <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg puzzle-block puzzle-block-blue text-white font-black text-xs flex items-center justify-center shadow-xs">÷</div>
+                  </div>
+                )}
+
+                {primaryGame.id === 'focus-tracker' && (
+                  <div title="Dinamik Çoklu Hedef Takip Radarı" className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-black/30 dark:bg-[#0B0D1D]/75 border-2 border-white/20 dark:border-[#1C203E] shadow-inner shrink-0 flex items-center justify-center relative overflow-hidden">
+                    <div className="w-10 h-10 rounded-full border border-dashed border-cyan-300 animate-spin absolute" style={{ animationDuration: '6s' }} />
+                    <div className="w-6 h-6 rounded-full puzzle-block puzzle-block-yellow flex items-center justify-center shadow-xs z-10">
+                      <Target className="w-3.5 h-3.5 text-amber-950" />
+                    </div>
+                  </div>
+                )}
+
+                {!['memory-matrix', 'speed-match', 'math-blitz', 'focus-tracker'].includes(primaryGame.id) && (
+                  <div className="w-12 h-12 rounded-2xl puzzle-block puzzle-block-yellow flex items-center justify-center text-amber-950 shadow-md shrink-0">
+                    <Gamepad2 className="w-6 h-6" />
+                  </div>
+                )}
               </div>
             </div>
 
@@ -225,7 +272,7 @@ export default function Dashboard({
         {/* SAĞ SÜTUN: 2. OYUN & HAFTALIK SERİ */}
         <div className="lg:col-span-5 flex flex-col gap-6 justify-between">
           
-          {/* ÜST: 2. Günlük Oyun (Hızlı Refleks Oyunu) */}
+          {/* ÜST: 2. Günlük Oyun (Değiştirilebilir İkinci Slot) */}
           <div className={`puzzle-slot bg-white/95 dark:bg-[#12142B] border-2 border-white dark:border-[#1F2347] shadow-lg text-slate-900 dark:text-white rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 ${
             swappingSlot === 1 ? 'opacity-40 scale-[0.98]' : 'opacity-100'
           }`}>
@@ -233,11 +280,13 @@ export default function Dashboard({
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="puzzle-block puzzle-block-green text-white font-extrabold text-xs px-3 py-1 rounded-xl flex items-center gap-1.5 shadow-sm">
                   <Zap className="w-3.5 h-3.5 fill-yellow-300 text-yellow-300" />
-                  Hızlı Refleks Oyunu
+                  Günün 2. Görevi
                 </span>
 
+                {/* Oyunu Değiştir (Swap) Butonu Yalnızca Burada Yer Alır */}
                 <button
                   onClick={() => handleSwapClick(1)}
+                  title="Yeni bir oyunla değiştir"
                   className="puzzle-btn puzzle-btn-swap text-xs py-1.5 px-3 rounded-xl flex items-center gap-1 cursor-pointer"
                 >
                   <RotateCw className={`w-3 h-3 ${swappingSlot === 1 ? 'animate-spin' : ''}`} />
@@ -247,7 +296,7 @@ export default function Dashboard({
 
               <div className="flex items-start gap-4 my-2">
                 <div className="puzzle-block puzzle-block-green w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-md shrink-0">
-                  <Zap className="w-7 h-7 stroke-[2.5]" />
+                  <GameIcon name={secondaryGame.iconName} className="w-7 h-7 stroke-[2.5]" />
                 </div>
                 <div>
                   <h4 className="text-xl font-black text-slate-900 dark:text-white leading-tight">
@@ -268,17 +317,17 @@ export default function Dashboard({
               {secondaryGame.isPlayable && (
                 <button
                   onClick={() => onStartGame(secondaryGame.id)}
-                  className={`puzzle-btn ${secondaryCompleted ? 'puzzle-btn-blue' : 'puzzle-btn-green'} text-xs px-5 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer`}
+                  className="puzzle-btn puzzle-btn-green text-xs px-5 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer"
                 >
                   {secondaryCompleted ? (
                     <>
-                      <Check className="w-4 h-4 stroke-[3]" />
-                      <span>BİTTİ</span>
+                      <RotateCcw className="w-4 h-4 stroke-[2.5]" />
+                      <span>TEKRAR OYNA</span>
                     </>
                   ) : (
                     <>
                       <Play className="w-4 h-4 fill-current stroke-[2]" />
-                      <span>BAŞLA</span>
+                      <span>OYNA</span>
                     </>
                   )}
                 </button>

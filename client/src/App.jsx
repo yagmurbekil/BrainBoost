@@ -4,6 +4,8 @@ import Dashboard from './components/Dashboard';
 import StreakModal from './components/StreakModal';
 import MemoryMatrix from './components/games/MemoryMatrix';
 import SpeedMatch from './components/games/SpeedMatch';
+import MathBlitz from './components/games/MathBlitz';
+import FocusTracker from './components/games/FocusTracker';
 import { INITIAL_GAMES } from './data/initialGames';
 import { 
   getStoredUser, 
@@ -58,9 +60,8 @@ export default function App() {
   };
 
   const handleSwapWorkout = (slotIndex) => {
-    const { updatedUser, swappedGame } = swapWorkout(slotIndex);
+    const { updatedUser } = swapWorkout(slotIndex);
     setUser(updatedUser);
-    triggerToast(`Yeni Oyun: "${swappedGame.title}" eklendi! 🎮`);
   };
 
   const handleActivateFreeze = async () => {
@@ -123,6 +124,20 @@ export default function App() {
           />
         )}
 
+        {activeGame === 'math-blitz' && (
+          <MathBlitz 
+            onFinish={(score, acc, lvl) => handleGameFinish(score, acc, lvl)}
+            onBack={() => setActiveGame(null)}
+          />
+        )}
+
+        {activeGame === 'focus-tracker' && (
+          <FocusTracker 
+            onFinish={(score, acc, lvl) => handleGameFinish(score, acc, lvl)}
+            onBack={() => setActiveGame(null)}
+          />
+        )}
+
         {/* 2. GÜNLÜK MACERA (DASHBOARD) */}
         {!activeGame && currentTab === 'dashboard' && (
           <Dashboard 
@@ -140,7 +155,7 @@ export default function App() {
             <div className="p-6 rounded-3xl bg-white/90 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-lg backdrop-blur-md flex items-center justify-between transition-colors">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-pink-600 dark:from-purple-300 dark:to-pink-400">
-                  Mind Mosaic Oyun Odası
+                  BrainBoost Oyun Odası
                 </h2>
                 <p className="text-xs sm:text-sm font-bold text-purple-900/80 dark:text-purple-200 mt-1">
                   İstediğin oyunu seç, dilediğin kadar pratik yap ve rekor kır!
@@ -248,7 +263,7 @@ export default function App() {
 
       {/* FOOTER */}
       <footer className="border-t-2 border-white/60 dark:border-purple-800/40 py-6 text-center text-xs font-black text-purple-700/90 dark:text-indigo-300 relative z-10 bg-white/20 dark:bg-black/20 backdrop-blur-sm">
-        <p>Mind Mosaic Casual Puzzle © 2026 — Eğlenceli Beyin Jimnastiği</p>
+        <p>BrainBoost © 2026 — Eğlenceli Beyin Jimnastiği</p>
       </footer>
 
     </div>
