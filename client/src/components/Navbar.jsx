@@ -15,13 +15,14 @@ export default function Navbar({
   openStreakModal, 
   currentTab, 
   setCurrentTab,
-  onNavigateHome 
+  onNavigateHome,
+  onOpenAuthModal
 }) {
   return (
     <header className="sticky top-0 z-40 w-full bg-white/80 dark:bg-[#0F172A]/90 backdrop-blur-md border-b-2 border-white/60 dark:border-purple-800/40 shadow-sm transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-4">
         
-        {/* Sol: Logo (BrainBoost Pofuduk Başlık) */}
+        {/* Sol: Logo (BrainBoost Retro Pixel Başlık) */}
         <div 
           onClick={onNavigateHome}
           className="flex items-center gap-3 cursor-pointer select-none group"
@@ -30,7 +31,7 @@ export default function Navbar({
             <Gamepad2 className="w-5 h-5 stroke-[2.5]" />
           </div>
           <div>
-            <span className="font-black text-xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] dark:from-[#C084FC] dark:via-[#E879F9] dark:to-[#F472B6] block leading-none">
+            <span className="font-['Silkscreen',sans-serif] text-xl font-bold tracking-wider text-[#1E1B4B] dark:text-white drop-shadow-[2px_2px_0px_rgba(0,0,0,0.15)] block leading-none">
               BrainBoost
             </span>
             <span className="text-[10px] font-extrabold text-amber-500 dark:text-amber-400 tracking-wider flex items-center gap-1 mt-0.5 uppercase">
@@ -104,14 +105,20 @@ export default function Navbar({
             </span>
           </button>
 
-          {/* 3. Misafir Rozeti */}
-          <div 
-            title="Misafir Modu: Hesaba gerek yok!"
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-100 dark:bg-purple-950/80 text-purple-700 dark:text-purple-200 text-xs font-black border-2 border-white dark:border-purple-700/50 shadow-xs"
+          {/* 3. Kullanıcı / Misafir Butonu (AuthModal) */}
+          <button
+            onClick={onOpenAuthModal}
+            title={user.isGuest ? 'Giriş Yap / Rumuz Belirle' : `Profil: ${user.username}`}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-100 hover:bg-purple-200/80 dark:bg-purple-950/80 dark:hover:bg-purple-900/80 text-purple-800 dark:text-purple-200 text-xs font-black border-2 border-white dark:border-purple-700/50 shadow-xs cursor-pointer transition-all active:scale-95"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span>MİSAFİR</span>
-          </div>
+            <span className="text-sm">{user.avatar || '🦊'}</span>
+            <span className="truncate max-w-[85px] sm:max-w-[120px]">
+              {user.isGuest ? 'MİSAFİR' : user.username}
+            </span>
+            {user.isGuest && (
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse ml-0.5" />
+            )}
+          </button>
 
           {/* 4. Tema Düğmesi */}
           <button

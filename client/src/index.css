@@ -11,6 +11,18 @@
 
 /* Mind Mosaic Casual Puzzle - Juicy & 3D Oyun Stilleri (Açık & Büyülü Gece Modu) */
 @layer components {
+  /* Pixel Arcade Başlık Stili */
+  .pixel-heading {
+    font-family: 'Silkscreen', sans-serif;
+    letter-spacing: 0.05em;
+    color: #1E1B4B;
+    filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.15));
+  }
+  .dark .pixel-heading {
+    color: #ffffff;
+    filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.35));
+  }
+
   /* -------------------------------------------------------------
      3D BLOCK PUZZLE (BLOCK BLAST / PRİZMATİK EĞİMLİ KÜP) STİLLERİ
      ------------------------------------------------------------- */

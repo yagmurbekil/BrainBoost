@@ -7,6 +7,7 @@ const THEME_KEY = 'brainboost_theme';
 const DEFAULT_GUEST = {
   guestId: `guest_${Math.random().toString(36).substring(2, 9)}`,
   username: 'Misafir Zihin',
+  avatar: '🦊',
   isGuest: true,
   streak: 3, // İlk motivasyon: 3 günlük aktif seri
   lastPlayedDate: new Date(Date.now() - 86400000).toISOString().split('T')[0], // Dün oynanmış
@@ -250,3 +251,21 @@ export const setStoredTheme = (theme) => {
     document.documentElement.classList.remove('dark');
   }
 };
+
+// 7. Kullanıcı Profilini Güncelle (Giriş / Nickname & Avatar)
+export const updateUserProfile = (newUsername, newAvatar) => {
+  const user = getStoredUser();
+  const trimmedName = (newUsername || '').trim();
+  const isGuestMode = !trimmedName || trimmedName.toLowerCase() === 'misafir' || trimmedName.toLowerCase() === 'misafir zihin';
+
+  const updatedUser = {
+    ...user,
+    username: isGuestMode ? 'Misafir Zihin' : trimmedName,
+    avatar: newAvatar || user.avatar || '🦊',
+    isGuest: isGuestMode
+  };
+
+  saveStoredUser(updatedUser);
+  return updatedUser;
+};
+

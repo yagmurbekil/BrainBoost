@@ -204,17 +204,17 @@ export default function FocusTracker({ onFinish, onBack }) {
             Dinamik Odak Takibi
           </h2>
           <p className="text-sm font-bold text-slate-600 dark:text-indigo-200 max-w-sm mx-auto mb-6 leading-relaxed">
-            Hedef küre 2 saniye boyunca parlayacak. Ardından tüm küreler hızla hareket edecek. Gözünü hedeften ayırma ve durduğunda doğru küreyi seç!
+            Hedef blok 2 saniye boyunca parlayacak. Ardından tüm bloklar hızla hareket edecek. Gözünü hedeften ayırma ve durduğunda doğru bloğu seç!
           </p>
 
           <div className="p-4 rounded-2xl puzzle-cube-slot max-w-xs mx-auto mb-6 text-xs font-bold space-y-2 text-left">
             <div className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-              <span>1. Adım: Hedef küre parlar (2 sn)</span>
+              <span>1. Adım: Hedef blok parlar (2 sn)</span>
             </div>
             <div className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
               <span className="w-2.5 h-2.5 rounded-full bg-sky-400" />
-              <span>2. Adım: Küreler hareket eder (3 sn)</span>
+              <span>2. Adım: Bloklar hareket eder (3 sn)</span>
             </div>
             <div className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
@@ -253,7 +253,7 @@ export default function FocusTracker({ onFinish, onBack }) {
             {phase === 'guessing' && (
               <span className="px-4 py-1.5 rounded-full puzzle-block puzzle-block-green text-white text-xs font-black animate-bounce flex items-center gap-1.5 shadow-sm">
                 <Eye className="w-4 h-4" />
-                DURDU! HEDEF KÜRE HANGİSİYDİ? TIKLA!
+                DURDU! HEDEF BLOK HANGİSİYDİ? TIKLA!
               </span>
             )}
             {phase === 'round-result' && (
@@ -263,7 +263,7 @@ export default function FocusTracker({ onFinish, onBack }) {
                 {selectedSphereId === targetId ? (
                   <>
                     <Check className="w-4 h-4 stroke-[3]" />
-                    <span>MÜKEMMEL DİKKAT! DOĞRU KÜRE!</span>
+                    <span>MÜKEMMEL DİKKAT! DOĞRU BLOK!</span>
                   </>
                 ) : (
                   <>
@@ -369,7 +369,7 @@ export default function FocusTracker({ onFinish, onBack }) {
           <p className="text-xs font-bold text-slate-500 dark:text-indigo-300 mt-4 text-center">
             {phase === 'guessing' 
               ? 'Tıkla ve doğru hedefi bul!' 
-              : 'Gözünle hedefi takip etmeye devam et.'}
+              : 'Gözünle hedef bloğu takip et.'}
           </p>
 
         </div>

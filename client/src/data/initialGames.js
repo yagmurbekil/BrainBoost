@@ -60,7 +60,7 @@ export const INITIAL_GAMES = [
     categoryGroup: 'Görsel Dikkat',
     difficulty: 'Zor',
     duration: '~45 sn',
-    shortDesc: 'Hareket eden küreler arasından hedefi izle.',
+    shortDesc: 'Hareket eden bloklar arasından hedefi izle.',
     description: 'Göz hizanızda serbestçe süzülen birden çok nesne arasından belirlenen hedefleri gözünü ayırmadan takip et.',
     cognitiveBenefit: 'Dinamik görsel dikkat alanı ve çoklu nesne takibi (MOT) refleksini güçlendirir.',
     themeColor: 'rose',

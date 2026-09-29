@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Dashboard from './components/Dashboard';
 import StreakModal from './components/StreakModal';
+import AuthModal from './components/AuthModal';
+import Leaderboard from './components/Leaderboard';
 import MemoryMatrix from './components/games/MemoryMatrix';
 import SpeedMatch from './components/games/SpeedMatch';
 import MathBlitz from './components/games/MathBlitz';
@@ -13,7 +15,8 @@ import {
   swapWorkout, 
   activateStreakFreeze, 
   getInitialTheme, 
-  setStoredTheme 
+  setStoredTheme,
+  updateUserProfile 
 } from './utils/storage';
 import { Play, Trophy, Sparkles, Gamepad2 } from 'lucide-react';
 
@@ -23,6 +26,7 @@ export default function App() {
   const [currentTab, setCurrentTab] = useState('dashboard'); // 'dashboard' | 'games' | 'stats'
   const [activeGame, setActiveGame] = useState(null); // null | 'memory-matrix' | 'speed-match'
   const [isStreakModalOpen, setIsStreakModalOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
   const triggerToast = (msg) => {
@@ -73,6 +77,16 @@ export default function App() {
     return result;
   };
 
+  const handleSaveProfile = (username, avatar) => {
+    const updated = updateUserProfile(username, avatar);
+    setUser(updated);
+    if (updated.isGuest) {
+      triggerToast('Misafir modunda devam ediliyor! 🌟');
+    } else {
+      triggerToast(`Profil güncellendi: Hoş geldin, ${updated.username}! 🌟`);
+    }
+  };
+
   return (
     <div 
       className="min-h-screen bg-cover bg-center bg-fixed relative flex flex-col font-sans transition-colors duration-500 overflow-x-hidden selection:bg-pink-300 selection:text-purple-900"
@@ -103,6 +117,7 @@ export default function App() {
           currentTab={currentTab}
           setCurrentTab={setCurrentTab}
           onNavigateHome={() => setActiveGame(null)}
+          onOpenAuthModal={() => setIsAuthModalOpen(true)}
         />
       </div>
 
@@ -154,7 +169,7 @@ export default function App() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6 animate-fade-in">
             <div className="p-6 rounded-3xl bg-white/90 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-lg backdrop-blur-md flex items-center justify-between transition-colors">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-pink-600 dark:from-purple-300 dark:to-pink-400">
+                <h2 className="font-['Silkscreen',sans-serif] text-xl sm:text-2xl font-bold tracking-wider text-[#1E1B4B] dark:text-white drop-shadow-[2px_2px_0px_rgba(0,0,0,0.15)]">
                   BrainBoost Oyun Odası
                 </h2>
                 <p className="text-xs sm:text-sm font-bold text-purple-900/80 dark:text-purple-200 mt-1">
@@ -204,51 +219,12 @@ export default function App() {
           </div>
         )}
 
-        {/* 4. KUPALAR & İSTATİSTİKLER */}
+        {/* 4. ŞAMPİYONLUK KUPASI & LİDERLİK TABLOSU */}
         {!activeGame && currentTab === 'stats' && (
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6 animate-fade-in">
-            <div className="p-6 rounded-3xl bg-white/90 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-lg backdrop-blur-md flex items-center justify-between transition-colors">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-pink-600 dark:from-purple-300 dark:to-pink-400">
-                  Şampiyonluk Kupası (BPI)
-                </h2>
-                <p className="text-xs sm:text-sm font-bold text-purple-900/80 dark:text-purple-200 mt-1">
-                  Zeka puanların, tamamlanan bulmacaların ve zaferlerin.
-                </p>
-              </div>
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-300 text-white flex items-center justify-center shadow-md border-2 border-white">
-                <Trophy className="w-6 h-6 fill-white" />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-              <div className="p-6 rounded-3xl bg-white/95 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-md">
-                <span className="text-xs text-purple-600 dark:text-indigo-300 font-black uppercase tracking-wider block">Toplam Beyin Puanı</span>
-                <span className="text-4xl font-black text-pink-600 dark:text-pink-400 mt-1 block">{user.bpiScore}</span>
-                <span className="text-xs text-emerald-600 dark:text-emerald-400 font-extrabold mt-1 inline-block">1500 Üzerinden</span>
-              </div>
-              <div className="p-6 rounded-3xl bg-white/95 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-md">
-                <span className="text-xs text-purple-600 dark:text-indigo-300 font-black uppercase tracking-wider block">Aktif Seri</span>
-                <span className="text-4xl font-black text-amber-500 dark:text-amber-400 mt-1 block">{user.streak} Gün</span>
-                <span className="text-xs text-purple-600 dark:text-purple-300 font-extrabold mt-1 inline-block">Buz Kalkanı Korumalı</span>
-              </div>
-              <div className="p-6 rounded-3xl bg-white/95 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-md">
-                <span className="text-xs text-purple-600 dark:text-indigo-300 font-black uppercase tracking-wider block">Çözülen Oyunlar</span>
-                <span className="text-4xl font-black text-purple-600 dark:text-purple-300 mt-1 block">{user.history?.length || 0}</span>
-                <span className="text-xs text-purple-600 dark:text-purple-300 font-extrabold mt-1 inline-block">Bulmaca Tamamlandı</span>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-3xl bg-white/95 dark:bg-[#1E1B4B]/90 border-2 border-white dark:border-purple-500/30 shadow-md">
-              <h3 className="font-black text-base mb-2 text-purple-950 dark:text-white flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-500" />
-                Puanlar Nasıl Kazanılır?
-              </h3>
-              <p className="text-xs font-semibold text-purple-900/80 dark:text-indigo-200 leading-relaxed">
-                Her oyunda ulaştığın seviye, hata yapmama yüzden ve refleks hızın toplanarak Zeka Skoruna (BPI) eklenir. Düzenli günlük egzersiz yaparak yeni kupaları ve başarı rozetlerini açabilirsin!
-              </p>
-            </div>
-          </div>
+          <Leaderboard 
+            user={user}
+            onOpenProfile={() => setIsAuthModalOpen(true)}
+          />
         )}
 
       </main>
@@ -259,6 +235,14 @@ export default function App() {
         onClose={() => setIsStreakModalOpen(false)}
         user={user}
         onActivateFreeze={handleActivateFreeze}
+      />
+
+      {/* AUTH & PROFİL MODALI */}
+      <AuthModal 
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        user={user}
+        onSaveProfile={handleSaveProfile}
       />
 
       {/* FOOTER */}

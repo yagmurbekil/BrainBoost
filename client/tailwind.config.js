@@ -27,7 +27,9 @@ export default {
           '"Segoe UI"',
           'Roboto',
           'sans-serif'
-        ]
+        ],
+        pixel: ['Silkscreen', 'sans-serif'],
+        retro: ['VT323', 'monospace']
       },
       animation: {
         'fade-in': 'fadeIn 0.2s ease-out',

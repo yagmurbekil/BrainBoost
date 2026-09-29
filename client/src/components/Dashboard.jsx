@@ -88,7 +88,7 @@ export default function Dashboard({
               ))}
             </div>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] dark:from-[#C084FC] dark:via-[#E879F9] dark:to-[#F472B6] drop-shadow-sm">
+          <h1 className="font-['Silkscreen',sans-serif] text-2xl sm:text-3xl font-bold tracking-wider text-[#1E1B4B] dark:text-white drop-shadow-[2px_2px_0px_rgba(0,0,0,0.15)]">
             Günün Beyin Macerası
           </h1>
           <p className="text-sm font-bold text-slate-600 dark:text-indigo-200">
