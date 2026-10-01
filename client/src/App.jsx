@@ -8,6 +8,10 @@ import MemoryMatrix from './components/games/MemoryMatrix';
 import SpeedMatch from './components/games/SpeedMatch';
 import MathBlitz from './components/games/MathBlitz';
 import FocusTracker from './components/games/FocusTracker';
+import SimonPattern from './components/games/SimonPattern';
+import WordScramble from './components/games/WordScramble';
+import ScaleBalancer from './components/games/ScaleBalancer';
+import ShapeMatch from './components/games/ShapeMatch';
 import { INITIAL_GAMES } from './data/initialGames';
 import { 
   getStoredUser, 
@@ -148,6 +152,34 @@ export default function App() {
 
         {activeGame === 'focus-tracker' && (
           <FocusTracker 
+            onFinish={(score, acc, lvl) => handleGameFinish(score, acc, lvl)}
+            onBack={() => setActiveGame(null)}
+          />
+        )}
+
+        {activeGame === 'simon-pattern' && (
+          <SimonPattern 
+            onFinish={(score, acc, lvl) => handleGameFinish(score, acc, lvl)}
+            onBack={() => setActiveGame(null)}
+          />
+        )}
+
+        {activeGame === 'word-scramble' && (
+          <WordScramble 
+            onFinish={(score, acc, lvl) => handleGameFinish(score, acc, lvl)}
+            onBack={() => setActiveGame(null)}
+          />
+        )}
+
+        {activeGame === 'scale-balancer' && (
+          <ScaleBalancer 
+            onFinish={(score, acc, lvl) => handleGameFinish(score, acc, lvl)}
+            onBack={() => setActiveGame(null)}
+          />
+        )}
+
+        {activeGame === 'shape-match' && (
+          <ShapeMatch 
             onFinish={(score, acc, lvl) => handleGameFinish(score, acc, lvl)}
             onBack={() => setActiveGame(null)}
           />

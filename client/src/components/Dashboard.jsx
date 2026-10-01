@@ -18,7 +18,11 @@ import {
   Gamepad2, 
   Crown, 
   Heart,
-  Target
+  Target,
+  Layers,
+  Type,
+  Scale,
+  Shapes
 } from 'lucide-react';
 import { INITIAL_GAMES, getGameById } from '../data/initialGames';
 
@@ -28,6 +32,10 @@ const GameIcon = ({ name, className = 'w-6 h-6' }) => {
     case 'Zap': return <Zap className={className} />;
     case 'Calculator': return <Calculator className={className} />;
     case 'Eye': return <Eye className={className} />;
+    case 'Layers': return <Layers className={className} />;
+    case 'Type': return <Type className={className} />;
+    case 'Scale': return <Scale className={className} />;
+    case 'Shapes': return <Shapes className={className} />;
     default: return <Brain className={className} />;
   }
 };
@@ -89,7 +97,7 @@ export default function Dashboard({
             </div>
           </div>
           <h1 className="font-['Silkscreen',sans-serif] text-2xl sm:text-3xl font-bold tracking-wider text-[#1E1B4B] dark:text-white drop-shadow-[2px_2px_0px_rgba(0,0,0,0.15)]">
-            Günün Beyin Macerası
+            Günün Beyin Macerasi
           </h1>
           <p className="text-sm font-bold text-slate-600 dark:text-indigo-200">
             Zihnini canlandır, 2 oyunu bitir ve prizmatik yıldızları topla!
@@ -227,7 +235,44 @@ export default function Dashboard({
                   </div>
                 )}
 
-                {!['memory-matrix', 'speed-match', 'math-blitz', 'focus-tracker'].includes(primaryGame.id) && (
+                {primaryGame.id === 'simon-pattern' && (
+                  <div title="2x2 Sıralı Blok Önizleme" className="grid grid-cols-2 gap-1.5 p-2 rounded-2xl bg-black/30 dark:bg-[#0B0D1D]/75 border-2 border-white/20 dark:border-[#1C203E] shadow-inner shrink-0">
+                    <div className="w-5 h-5 rounded-md puzzle-block puzzle-block-blue" />
+                    <div className="w-5 h-5 rounded-md puzzle-block puzzle-block-green" />
+                    <div className="w-5 h-5 rounded-md puzzle-block puzzle-block-yellow" />
+                    <div className="w-5 h-5 rounded-md puzzle-block puzzle-block-red" />
+                  </div>
+                )}
+
+                {primaryGame.id === 'word-scramble' && (
+                  <div title="Kelime Çözücü Harf Karosu" className="p-2 rounded-2xl bg-black/30 dark:bg-[#0B0D1D]/75 border-2 border-white/20 dark:border-[#1C203E] shadow-inner shrink-0 flex items-center gap-1">
+                    <span className="w-5 h-5 rounded-md puzzle-block puzzle-block-blue text-white font-['Silkscreen',sans-serif] text-[10px] font-bold flex items-center justify-center">B</span>
+                    <span className="w-5 h-5 rounded-md puzzle-block puzzle-block-yellow text-amber-950 font-['Silkscreen',sans-serif] text-[10px] font-bold flex items-center justify-center">E</span>
+                    <span className="w-5 h-5 rounded-md puzzle-block puzzle-block-green text-white font-['Silkscreen',sans-serif] text-[10px] font-bold flex items-center justify-center">Y</span>
+                  </div>
+                )}
+
+                {primaryGame.id === 'scale-balancer' && (
+                  <div title="Hızlı Terazi Denge Rozeti" className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-black/30 dark:bg-[#0B0D1D]/75 border-2 border-white/20 dark:border-[#1C203E] shadow-inner shrink-0 flex items-center justify-center">
+                    <Scale className="w-7 h-7 text-yellow-300 drop-shadow-md" />
+                  </div>
+                )}
+
+                {primaryGame.id === 'shape-match' && (
+                  <div title="3x3 Görsel Desen Rozeti" className="grid grid-cols-3 gap-0.5 p-1.5 rounded-2xl bg-black/30 dark:bg-[#0B0D1D]/75 border-2 border-white/20 dark:border-[#1C203E] shadow-inner shrink-0">
+                    <div className="w-3.5 h-3.5 rounded-xs bg-sky-400" />
+                    <div className="w-3.5 h-3.5 rounded-xs bg-emerald-400" />
+                    <div className="w-3.5 h-3.5 rounded-xs bg-yellow-400" />
+                    <div className="w-3.5 h-3.5 rounded-xs bg-rose-500" />
+                    <div className="w-3.5 h-3.5 rounded-xs bg-purple-500" />
+                    <div className="w-3.5 h-3.5 rounded-xs bg-sky-400" />
+                    <div className="w-3.5 h-3.5 rounded-xs bg-yellow-400" />
+                    <div className="w-3.5 h-3.5 rounded-xs bg-rose-500" />
+                    <div className="w-3.5 h-3.5 rounded-xs bg-emerald-400" />
+                  </div>
+                )}
+
+                {!['memory-matrix', 'speed-match', 'math-blitz', 'focus-tracker', 'simon-pattern', 'word-scramble', 'scale-balancer', 'shape-match'].includes(primaryGame.id) && (
                   <div className="w-12 h-12 rounded-2xl puzzle-block puzzle-block-yellow flex items-center justify-center text-amber-950 shadow-md shrink-0">
                     <Gamepad2 className="w-6 h-6" />
                   </div>
